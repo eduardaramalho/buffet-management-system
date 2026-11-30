@@ -29,13 +29,13 @@ export type ClientListFilter = { search?: string };
 
 export interface ClientRepository {
   findById(id: string): Promise<ClientRecord | null>;
-  // Includes soft-deleted clients: the unique index on document is global.
+  // Inclui clientes excluídos (soft delete): o índice único de document é global.
   findByDocument(document: string): Promise<ClientRecord | null>;
   list(filter: ClientListFilter): Promise<ClientRecord[]>;
   create(input: CreateClientInput): Promise<ClientRecord>;
   update(id: string, input: UpdateClientInput): Promise<ClientRecord>;
   softDelete(id: string): Promise<ClientRecord>;
-  // Non-deleted events that are not CONCLUIDO/CANCELADO.
+  // Eventos não excluídos que não estão CONCLUIDO/CANCELADO.
   countOpenEvents(clientId: string): Promise<number>;
 }
 

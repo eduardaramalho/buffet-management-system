@@ -47,9 +47,9 @@ function countBy<K extends string>(keys: readonly K[], entries: Array<{ key: K; 
 const sum = <T>(items: T[], pick: (item: T) => number) => items.reduce((total, item) => total + pick(item), 0);
 
 /**
- * Read-only reports required by the RFC (section 4): events held, tasks executed and team operational
- * performance, plus the hypothesis indicators (forgotten tasks and assignment response time).
- * The repository returns raw aggregates; every business definition is applied here.
+ * Relatórios somente leitura exigidos pela RFC (seção 4): eventos realizados, tarefas executadas e desempenho
+ * operacional das equipes, mais os indicadores da hipótese (tarefas esquecidas e tempo de resposta da atribuição).
+ * O repositório devolve agregados brutos; todas as definições de negócio são aplicadas aqui.
  */
 export class ReportService {
   constructor(
@@ -82,7 +82,7 @@ export class ReportService {
     return { period: periodOf(filter), summary: this.teamsSummary(aggregates), items: aggregates.map(toTeamRow) };
   }
 
-  /** Exports the whole period (no pagination) and records who exported which data (LGPD traceability). */
+  /** Exporta o período inteiro (sem paginação) e registra quem exportou quais dados (rastreabilidade da LGPD). */
   async exportReport(request: ExportRequest, format: ExportFormat, actorId: string): Promise<ExportFile> {
     const generatedAt = this.clock();
     const document = await this.buildDocument(request, generatedAt);
@@ -149,7 +149,7 @@ export class ReportService {
       overdueOpen: sum(aggregates, (team) => team.overdueOpen),
       canceled: sum(aggregates, (team) => team.canceled),
       onTimePercentage: onTimePercentage(completedOnTime, completedLate),
-      // Weighted by the number of assigned tasks: summing seconds and counts avoids averaging averages.
+      // Ponderado pelo número de tarefas atribuídas: somar segundos e contagens evita fazer média de médias.
       avgAssignmentMinutes: {
         REGRA: averageMinutes(sum(aggregates, (team) => team.ruleAssignmentSeconds), sum(aggregates, (team) => team.ruleAssignedCount)),
         MANUAL: averageMinutes(sum(aggregates, (team) => team.manualAssignmentSeconds), sum(aggregates, (team) => team.manualAssignedCount)),

@@ -18,7 +18,7 @@ export type EventServiceRecord = {
   service: ServiceRecord;
 };
 
-// Read model of the event's client: only what the event screens show (no document).
+// Modelo de leitura do cliente do evento: só o que as telas de evento mostram (sem documento).
 export type EventClientSummary = {
   id: string;
   name: string;
@@ -42,11 +42,11 @@ export type EventRecord = {
   updatedAt: Date;
   deletedAt: Date | null;
   services: EventServiceRecord[];
-  // Required since the contract migration 20261103210000_require_event_client (ADR 0005).
+  // Obrigatório desde a migration de contract 20261103210000_require_event_client (ADR 0005).
   clientId: string;
   client: EventClientSummary;
-  // RF25 lineage. sourceEventId comes with every read; sourceEvent and replicas only with the detail
-  // read (findDetailById), so lists and audit snapshots stay light.
+  // Linhagem do RF25. sourceEventId vem em toda leitura; sourceEvent e replicas só na leitura do detalhe
+  // (findDetailById), para as listas e os snapshots de auditoria continuarem leves.
   sourceEventId?: string | null;
   sourceEvent?: EventLineageSource | null;
   replicas?: EventReplicaSummary[];
@@ -88,12 +88,12 @@ export type AttachServiceInput = {
 export interface EventRepository {
   create(input: CreateEventInput & { status: "PLANEJAMENTO" }): Promise<EventRecord>;
   findById(id: string): Promise<EventRecord | null>;
-  // Same as findById plus the RF25 lineage (source event and replicas), for the Event Hub.
+  // Igual ao findById, mais a linhagem do RF25 (evento de origem e réplicas), para a Central do evento.
   findDetailById(id: string): Promise<EventRecord | null>;
   list(filter: EventListFilter): Promise<EventRecord[]>;
   update(id: string, input: UpdateEventInput): Promise<EventRecord>;
   softDelete(id: string): Promise<EventRecord>;
-  // Soft-deleted events only: the list behind the "Excluídos" view and the restore check.
+  // Só eventos excluídos (soft delete): a lista da visão "Excluídos" e a verificação da restauração.
   findDeletedById(id: string): Promise<EventRecord | null>;
   listDeleted(): Promise<EventRecord[]>;
   restore(id: string): Promise<EventRecord>;
@@ -103,9 +103,9 @@ export interface EventRepository {
 
 export interface ServiceRepository {
   findById(id: string): Promise<ServiceRecord | null>;
-  // RF06: active service with this name (the MySQL collation already ignores case and accents).
+  // RF06: serviço ativo com este nome (a collation do MySQL já ignora maiúsculas e acentos).
   findActiveByName(name: string, excludeId?: string): Promise<ServiceRecord | null>;
-  // RF06 / ADR 0001: the generic "Outro" entry is unique in the active catalog.
+  // RF06 / ADR 0001: a entrada genérica "Outro" é única no catálogo ativo.
   findActiveCustom(): Promise<ServiceRecord | null>;
   list(): Promise<ServiceRecord[]>;
   create(input: { name: string; isCustom: boolean }): Promise<ServiceRecord>;
@@ -124,14 +124,14 @@ export interface EventAuditService {
   }): Promise<void>;
 }
 
-// Port to the Clients module: resolves an active (non-deleted) client. Kept here so Events does not
-// import the Clients module directly; the factory injects PrismaClientRepository, which fits this shape.
+// Porta para o módulo de clientes: resolve um cliente ativo (não excluído). Fica aqui para Events não
+// importar o módulo de clientes diretamente; a factory injeta o PrismaClientRepository, que tem esse formato.
 export interface EventClientReader {
   findById(id: string): Promise<{ id: string } | null>;
 }
 
-// Port for the Rule Engine Part 2 module (tasks), kept here instead of importing its concrete
-// service to avoid a runtime dependency from Events into the Tasks module.
+// Porta para o módulo da Parte 2 do motor de regras (tasks), mantida aqui em vez de importar o service
+// concreto, para evitar uma dependência em tempo de execução de Events para o módulo de tarefas.
 export interface EventRuleExecutionTrigger {
   applyRules(eventId: string, actorId: string): Promise<unknown>;
 }

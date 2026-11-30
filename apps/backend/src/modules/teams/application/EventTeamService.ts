@@ -36,8 +36,8 @@ export class EventTeamService {
       throw new EventTeamManagementError(`conflito de agenda: a equipe já está atribuída ao evento ${availability.conflictingEvent?.id}`);
     }
 
-    // Only forward tx when given: keeps the call shape identical to before for callers outside
-    // of a transaction (e.g. the EventTeamController), instead of always passing a 4th argument.
+    // Só repassa tx quando informado: mantém a chamada idêntica à de antes para quem chama fora
+    // de uma transação (ex.: o EventTeamController), em vez de sempre passar um 4º argumento.
     const assignment = tx
       ? await this.eventTeams.assign(eventId, teamId, actorId, tx)
       : await this.eventTeams.assign(eventId, teamId, actorId);
@@ -51,9 +51,9 @@ export class EventTeamService {
     return assignment;
   }
 
-  // Single source of truth for RN08 (inactive team) and RN09 (schedule overlap). Works on a schedule
-  // window instead of a stored event so it also answers for an event that does not exist yet
-  // (RF25 replication preview and validation). ignoreEventId skips the event being scheduled itself.
+  // Fonte única da verdade para RN08 (equipe inativa) e RN09 (sobreposição de agenda). Trabalha com uma janela
+  // de horário em vez de um evento gravado, para responder também por um evento que ainda não existe
+  // (prévia e validação da replicação do RF25). ignoreEventId ignora o próprio evento que está sendo agendado.
   async checkAvailability(teamId: string, schedule: ScheduleWindow, ignoreEventId?: string): Promise<TeamAvailability> {
     const team = await this.eventTeams.findTeamById(teamId);
     if (!team || team.deletedAt) return { available: false, reason: "NOT_FOUND" };

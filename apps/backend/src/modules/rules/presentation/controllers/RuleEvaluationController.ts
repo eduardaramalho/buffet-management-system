@@ -3,8 +3,8 @@ import { RuleManagementError } from "../../application/RuleEngineService.js";
 import type { RuleEngineService } from "../../application/RuleEngineService.js";
 import type { EventRepository } from "../../../events/domain/event.types.js";
 
-// Preview-only endpoint: resolves an Event (read-only) and delegates to the pure evaluate()
-// query — no tasks are created and no teams are assigned here, that is Part 2's job.
+// Endpoint só de prévia: resolve um Event (somente leitura) e delega para a consulta pura evaluate();
+// nenhuma tarefa é criada e nenhuma equipe é atribuída aqui, isso é papel da Parte 2.
 export class RuleEvaluationController {
   constructor(
     private readonly ruleEngine: RuleEngineService,

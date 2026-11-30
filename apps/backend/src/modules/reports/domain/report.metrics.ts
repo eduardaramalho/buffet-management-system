@@ -1,19 +1,19 @@
 import type { TaskReportRecord } from "./report.types.js";
 
-// Business definitions of the report indicators. Kept pure so the same rule is applied to the JSON
-// summary, to each row and to exported files.
+// Definições de negócio dos indicadores dos relatórios. Mantidas puras para a mesma regra valer para o resumo
+// JSON, para cada linha e para os arquivos exportados.
 
 const OPEN_STATUSES = new Set(["PENDENTE", "EM_ANDAMENTO"]);
 
 const roundOneDecimal = (value: number) => Math.round(value * 10) / 10;
 
-/** Share of completed tasks that met their deadline. Canceled tasks and tasks without a deadline are not measured. */
+/** Percentual das tarefas concluídas que cumpriram o prazo. Tarefas canceladas e sem prazo não entram na medição. */
 export function onTimePercentage(completedOnTime: number, completedLate: number): number | null {
   const measured = completedOnTime + completedLate;
   return measured === 0 ? null : roundOneDecimal((completedOnTime / measured) * 100);
 }
 
-/** Average time between task creation and team assignment, in minutes. */
+/** Tempo médio entre a criação da tarefa e a atribuição da equipe, em minutos. */
 export function averageMinutes(totalSeconds: number, count: number): number | null {
   return count === 0 ? null : roundOneDecimal(totalSeconds / count / 60);
 }

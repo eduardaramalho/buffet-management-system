@@ -11,6 +11,6 @@ taskRoutes.post("/", authorize("tasks:create"), taskController.create);
 taskRoutes.put("/:id", authorize("tasks:update"), taskController.update);
 taskRoutes.delete("/:id", authorize("tasks:delete"), taskController.remove);
 taskRoutes.patch("/:id/status", authorize("tasks:update-status"), taskController.updateStatus);
-// ADR 0017: reading comments comes with reading the task; writing one is its own permission.
+// ADR 0017: ler comentários vem junto com ler a tarefa; escrever um comentário tem permissão própria.
 taskRoutes.get("/:id/comments", authorize("tasks:read"), taskCommentController.list);
 taskRoutes.post("/:id/comments", authorize("tasks:comment"), taskCommentController.create);

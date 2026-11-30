@@ -7,7 +7,7 @@ const OPEN_TASK_STATUSES: TaskStatus[] = ["PENDENTE", "EM_ANDAMENTO"];
 type DashboardSummary = {
   eventsThisMonth: number;
   pendingTasks: number;
-  /** Open tasks past their deadline: the "forgotten" tasks of the RFC hypothesis, same rule as the reports. */
+  /** Tarefas abertas com prazo vencido: as tarefas "esquecidas" da hipótese da RFC, mesma regra dos relatórios. */
   overdueTasks: number;
   activeTeams: number;
   completedOnTimePercentage: number | null;

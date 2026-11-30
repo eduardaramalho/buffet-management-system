@@ -2,8 +2,8 @@ import type { CreateTaskInput, TaskListFilter, TaskRecord } from "../../../tasks
 import type { ScheduleWindow, TeamAvailability } from "../../../teams/domain/team.types.js";
 import type { ReplicationTaskStore, ReplicationTeamGateway } from "../../domain/eventReplication.types.js";
 
-// Adapters from the Tasks and Teams modules to the RF25 replication ports. Typed against the minimum
-// each module exposes, so Events depends on contracts, not on their application services.
+// Adaptadores dos módulos de tarefas e equipes para as portas de replicação do RF25. Tipados pelo mínimo
+// que cada módulo expõe, para Events depender de contratos, e não dos services de aplicação deles.
 
 type TaskStoreSource = {
   list(filter: TaskListFilter): Promise<TaskRecord[]>;
@@ -31,8 +31,8 @@ export function createReplicationTeamGateway({ teams, eventTeams, assignments }:
     listTeamsByEvent: (eventId) => eventTeams.listTeamsByEvent(eventId),
     findTeam: (teamId) => teams.findById(teamId),
     checkAvailability: (teamId, schedule) => eventTeams.checkAvailability(teamId, schedule),
-    // Writes through the repository with the transaction: EventTeamService.assignTeamToEvent reads the
-    // event outside the transaction and would not see the replica that is still being created.
+    // Grava pelo repositório com a transação: EventTeamService.assignTeamToEvent lê o
+    // evento fora da transação e não enxergaria a réplica que ainda está sendo criada.
     assign: (eventId, teamId, actorId, tx) => assignments.assign(eventId, teamId, actorId, tx),
   };
 }

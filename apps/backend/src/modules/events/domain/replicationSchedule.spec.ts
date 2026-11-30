@@ -11,7 +11,7 @@ describe("shiftDueDate (RF25: recalculated deadline of a copied manual task)", (
   });
 
   it("keeps the same distance to the event when the deadline is before it", () => {
-    const dueDate = new Date("2026-06-13T09:30:00.000Z"); // 7 days and 8h30 before the source event
+    const dueDate = new Date("2026-06-13T09:30:00.000Z"); // 7 dias e 8h30 antes do evento de origem
 
     expect(shiftDueDate(dueDate, sourceEventDate, newEventDate)).toEqual(new Date("2026-12-05T09:30:00.000Z"));
   });

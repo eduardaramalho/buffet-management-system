@@ -27,8 +27,8 @@ export class RuleEngineExecutionError extends Error {
   }
 }
 
-// The heart of Rule Engine Part 2: turns the pure matches produced by RuleEngineService.evaluate()
-// (Part 1, not reimplemented here) into concrete Tasks and Team assignments for an Event.
+// O coração da Parte 2 do motor de regras: transforma as correspondências puras geradas por RuleEngineService.evaluate()
+// (Parte 1, não reimplementada aqui) em Tasks e atribuições de Team concretas para um Event.
 export class RuleEngineExecutionService {
   constructor(
     private readonly ruleEngine: RuleEngineService,
@@ -46,7 +46,7 @@ export class RuleEngineExecutionService {
     const event = await this.events.findById(eventId);
     if (!event) throw new RuleEngineExecutionError("Evento não encontrado");
 
-    // Forced reprocessing: drop the idempotency marker for this single rule so it runs again.
+    // Reprocessamento forçado: remove o marcador de idempotência só desta regra para ela rodar de novo.
     if (options.forceRuleId) {
       await this.ruleApplications.remove(eventId, options.forceRuleId);
     }
@@ -57,21 +57,21 @@ export class RuleEngineExecutionService {
     const result: ExecutionResult = { tasksCreated: 0, tasksSkipped: 0, teamsAutoAssigned: 0, alertsGenerated: 0 };
 
     for (const match of matches) {
-      // Idempotency guard (decision 2): a rule is only ever processed once per event.
+      // Proteção de idempotência (decisão 2): uma regra é processada uma única vez por evento.
       const alreadyApplied = await this.ruleApplications.findByEventAndRule(eventId, match.rule.id);
       if (alreadyApplied) continue;
 
-      // Atomicity: every write of a single rule application (team assignments, generated tasks and
-      // the final idempotency marker) commits or rolls back together. Without this, a crash between
-      // writes (e.g. after creating a Task but before the RuleApplication row) would leave the rule
-      // looking "not yet applied" on the next run, duplicating tasks/assignments.
+      // Atomicidade: todas as gravações de uma mesma aplicação de regra (atribuições de equipe, tarefas geradas e
+      // o marcador final de idempotência) são confirmadas ou desfeitas juntas. Sem isso, uma falha entre
+      // gravações (ex.: depois de criar uma Task, mas antes do registro de RuleApplication) deixaria a regra
+      // parecendo "ainda não aplicada" na próxima execução, duplicando tarefas e atribuições.
       await this.transactions.run((tx) => this.applyMatch({ event, match, actorId, tx, result }));
     }
 
     return result;
   }
 
-  // Every write of one rule application runs inside the transaction received here (see applyRules).
+  // Todas as gravações de uma aplicação de regra rodam dentro da transação recebida aqui (ver applyRules).
   private async applyMatch(context: {
     event: { id: string; eventDate: Date };
     match: RuleMatch;
@@ -81,7 +81,7 @@ export class RuleEngineExecutionService {
   }) {
     const { event, match, actorId, tx, result } = context;
     const existingTasks = await this.tasks.listAllByEventId(event.id);
-    // Allocation order is kept (listTeamsByEvent is ordered by assignedAt) as the tie-breaker of ADR 0010.
+    // A ordem de alocação é mantida (listTeamsByEvent é ordenado por assignedAt) como critério de desempate do ADR 0010.
     const allocationOrder = (await this.eventTeamService.listTeamsByEvent(event.id)).map((assignment) => assignment.teamId);
     const openTasksByTeam = countOpenTasksByTeam(existingTasks);
     const allocation: TeamAllocation = { assignedTeamIds: new Set(allocationOrder), allocationOrder };
@@ -98,7 +98,7 @@ export class RuleEngineExecutionService {
     await this.ruleApplications.create(event.id, match.rule.id, tx);
   }
 
-  // Assigns active teams of the specialty until the minimum quantity is met. Returns how many are still missing.
+  // Atribui equipes ativas da especialidade até atingir a quantidade mínima. Retorna quantas ainda faltam.
   private async autoAssignTeams(context: {
     eventId: string;
     ruleId: string;
@@ -133,7 +133,7 @@ export class RuleEngineExecutionService {
     return remaining;
   }
 
-  // Conflict or team became unavailable mid-loop: returns false so the next candidate is tried instead of failing.
+  // Conflito ou equipe que ficou indisponível no meio do laço: retorna false para tentar a próxima candidata em vez de falhar.
   private async tryAssignTeam(eventId: string, teamId: string, actorId: string, tx: unknown) {
     try {
       await this.eventTeamService.assignTeamToEvent(eventId, teamId, actorId, tx);
@@ -144,7 +144,7 @@ export class RuleEngineExecutionService {
     }
   }
 
-  // RN15: one shortage alert per rule and specialty; an existing alert is counted as skipped.
+  // RN15: um alerta de falta por regra e especialidade; um alerta já existente conta como ignorado.
   private async ensureShortageAlert(context: {
     eventId: string;
     ruleId: string;
@@ -180,8 +180,8 @@ export class RuleEngineExecutionService {
     });
   }
 
-  // One task per template of the rule (skipping titles already generated: idempotency key), with the
-  // deadline relative to the event and, when the template names a specialty, the responsible team (ADR 0010).
+  // Uma tarefa por template da regra (pulando títulos já gerados: chave de idempotência), com o
+  // prazo relativo ao evento e, quando o template indica uma especialidade, a equipe responsável (ADR 0010).
   private async generateTemplateTasks(context: {
     event: { id: string; eventDate: Date };
     ruleId: string;
@@ -232,9 +232,9 @@ export class RuleEngineExecutionService {
     });
   }
 
-  // ADR 0010: among the active teams of the specialty allocated to the event (RN17), the one with the
-  // fewest open tasks in this event receives the task; a tie goes to the team allocated first.
-  // Returns null when none is allocated (the shortage alert, RN15, already covers that case).
+  // ADR 0010: entre as equipes ativas da especialidade alocadas ao evento (RN17), a que tem
+  // menos tarefas abertas neste evento recebe a tarefa; em caso de empate, vai para a equipe alocada primeiro.
+  // Retorna null quando nenhuma está alocada (o alerta de falta, RN15, já cobre esse caso).
   private async pickTeamForSpecialty(specialty: string, allocationOrder: string[], openTasksByTeam: Map<string, number>) {
     const activeOfSpecialty = new Set(
       (await this.teams.list({ specialty: specialty as never }))

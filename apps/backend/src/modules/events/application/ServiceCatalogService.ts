@@ -1,7 +1,7 @@
 import { NotFoundError } from "../../../shared/errors/NotFoundError.js";
 import type { EventAuditService, ServiceRecord, ServiceRepository } from "../domain/event.types.js";
 
-/** Business rule violation in the catalog (HTTP 400). */
+/** Violação de regra de negócio no catálogo (HTTP 400). */
 export class ServiceCatalogError extends Error {
   constructor(message: string) {
     super(message);
@@ -9,7 +9,7 @@ export class ServiceCatalogError extends Error {
   }
 }
 
-/** Conflict with the current catalog: duplicated name or a second generic service (HTTP 409). */
+/** Conflito com o catálogo atual: nome duplicado ou um segundo serviço genérico (HTTP 409). */
 export class ServiceCatalogConflictError extends Error {
   constructor(message: string) {
     super(message);
@@ -20,11 +20,11 @@ export class ServiceCatalogConflictError extends Error {
 const NOT_FOUND = "Serviço não encontrado";
 
 /**
- * RF06 (ADR 0009): catalog of contractable services.
- * - Names are unique among active services (case and accents ignored by the MySQL collation).
- * - "Outro" (isCustom) is a single, protected entry (ADR 0001): it cannot be removed, and no service
- *   changes type, since that would invalidate the custom labels already stored in contracted events.
- * - Removal is a soft delete: events keep the service in their history; new events no longer offer it.
+ * RF06 (ADR 0009): catálogo de serviços contratáveis.
+ * - Os nomes são únicos entre os serviços ativos (maiúsculas e acentos ignorados pela collation do MySQL).
+ * - "Outro" (isCustom) é uma entrada única e protegida (ADR 0001): não pode ser removido, e nenhum serviço
+ *   muda de tipo, pois isso invalidaria os rótulos personalizados já gravados nos eventos contratados.
+ * - A remoção é soft delete: os eventos mantêm o serviço no histórico; novos eventos deixam de oferecê-lo.
  */
 export class ServiceCatalogService {
   constructor(

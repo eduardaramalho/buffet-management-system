@@ -4,12 +4,12 @@ export interface NewSeedUser {
   passwordHash: string;
 }
 
-/** Persistence port used by the seed. Every write is idempotent so the seed can run on every deploy (ADR 0011). */
+/** Porta de persistência usada pelo seed. Toda gravação é idempotente, para o seed poder rodar a cada deploy (ADR 0011). */
 export interface SeedRepository {
   upsertRole(name: string, isProtected: boolean): Promise<string>;
   upsertPermission(key: string): Promise<string>;
   linkRolePermission(roleId: string, permissionId: string): Promise<void>;
-  /** Removes the role's links to any permission outside the list (the matrix is the source of truth). */
+  /** Remove os vínculos do papel com qualquer permissão fora da lista (a matriz é a fonte da verdade). */
   revokeRolePermissionsExcept(roleId: string, permissionIds: string[]): Promise<void>;
   hasActiveGenericService(): Promise<boolean>;
   createGenericService(name: string): Promise<void>;
@@ -19,7 +19,7 @@ export interface SeedRepository {
 }
 
 export interface SeedOptions {
-  /** Only used when the admin does not exist yet; an existing admin keeps its current password. */
+  /** Usado só quando o admin ainda não existe; um admin existente mantém a senha atual. */
   adminInitialPassword: string | undefined;
 }
 

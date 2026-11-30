@@ -4,7 +4,7 @@ import { normalizeServiceLabel } from "./eventServiceLabel.js";
 
 const service = (isCustom: boolean) => ({ id: "service-1", name: isCustom ? "Outro" : "Bar", isCustom, createdAt: new Date(), deletedAt: null });
 
-// Shared by attachService (RF07) and replication (RF25) so the "Outro" rule lives in one place.
+// Compartilhado por attachService (RF07) e pela replicação (RF25), para a regra do "Outro" ficar num lugar só.
 describe("normalizeServiceLabel", () => {
   it("requires a label for the custom service and trims it", () => {
     expect(normalizeServiceLabel(service(true), "  Fotógrafo  ")).toEqual({ ok: true, customLabel: "Fotógrafo" });

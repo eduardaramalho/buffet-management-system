@@ -1,7 +1,7 @@
 /**
- * Secure attribute of the refresh token cookie (ADR 0020). Production runs behind Caddy over HTTPS, so the
- * default is Secure there. Local HTTP runs (docker compose, E2E) need it off: browsers other than Chromium
- * drop Secure cookies on http://localhost. An explicit value avoids guessing from the URL.
+ * Atributo Secure do cookie do refresh token (ADR 0020). A produção roda atrás do Caddy com HTTPS, então
+ * lá o padrão é Secure. Execuções locais em HTTP (docker compose, E2E) precisam dele desligado: navegadores além do
+ * Chromium descartam cookies Secure em http://localhost. Um valor explícito evita adivinhar pela URL.
  */
 export const parseCookieSecure = (value: string | undefined, nodeEnv: string): boolean => {
   const normalized = value?.trim().toLowerCase() ?? "";

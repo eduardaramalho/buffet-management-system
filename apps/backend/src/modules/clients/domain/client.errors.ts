@@ -1,7 +1,7 @@
-// Errors live in the domain (not in the service file, as in older modules) because the repository also
-// raises ClientConflictError when the database unique index catches a duplicate document.
+// Os erros ficam no domínio (e não no arquivo do service, como nos módulos mais antigos) porque o repositório
+// também lança ClientConflictError quando o índice único do banco barra um documento duplicado.
 
-/** Business rule violation (mapped to HTTP 400). */
+/** Violação de regra de negócio (mapeada para HTTP 400). */
 export class ClientManagementError extends Error {
   constructor(message: string) {
     super(message);
@@ -9,7 +9,7 @@ export class ClientManagementError extends Error {
   }
 }
 
-/** Conflict with the current state: duplicated document or client with open events (mapped to HTTP 409). */
+/** Conflito com o estado atual: documento duplicado ou cliente com eventos em aberto (mapeado para HTTP 409). */
 export class ClientConflictError extends Error {
   constructor(message: string) {
     super(message);

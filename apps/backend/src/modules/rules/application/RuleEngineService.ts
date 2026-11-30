@@ -20,7 +20,7 @@ export class RuleManagementError extends Error {
 const MIN_QUANTITY_FLOOR = 1;
 export const MAX_TASK_TEMPLATES_PER_RULE = 20;
 
-// null/undefined and empty arrays both mean "no restriction" for list-based conditions.
+// null/undefined e arrays vazios significam "sem restrição" nas condições baseadas em lista.
 const normalizeConditionList = <T>(values: T[] | null | undefined): T[] | null => (values && values.length > 0 ? values : null);
 
 export class RuleEngineService {
@@ -66,8 +66,8 @@ export class RuleEngineService {
     return templates?.map((template) => ({ ...template, title: template.title.trim(), description: template.description?.trim() || null, specialty: template.specialty ?? null }));
   }
 
-  // ADR 0010: a template may only point to a specialty the rule itself allocates, so the engine is
-  // guaranteed to look for that team when the event is confirmed.
+  // ADR 0010: um template só pode apontar para uma especialidade que a própria regra aloca, assim o motor
+  // tem a garantia de procurar essa equipe quando o evento for confirmado.
   private assertTemplateSpecialtiesRequired(
     templates: Array<{ title: string; specialty?: string | null }> | undefined,
     requirements: Array<{ specialty: string }> | undefined,
@@ -175,8 +175,8 @@ export class RuleEngineService {
     return updated;
   }
 
-  // Pure query: no writes, no audit calls. Rules are filtered by isActive again here as a
-  // safety net, even though the repository's listActive() already excludes inactive ones.
+  // Consulta pura: sem gravações e sem chamadas de auditoria. As regras são filtradas por isActive de novo aqui
+  // como rede de segurança, embora o listActive() do repositório já exclua as inativas.
   async evaluate(event: RuleEvaluationEvent, contractedServiceIds: string[]): Promise<MatchedRule[]> {
     const activeRules = await this.rules.listActive();
     return activeRules

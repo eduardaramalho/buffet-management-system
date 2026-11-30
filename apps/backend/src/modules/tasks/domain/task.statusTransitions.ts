@@ -1,9 +1,9 @@
 import type { TaskStatus } from "./task.types.js";
 
 /**
- * Task lifecycle (ADR 0014). A task must be started before it is concluded, may go back from
- * "Em andamento" to "Pendente" (started by mistake) and can be cancelled while open.
- * CONCLUIDA and CANCELADA are terminal, mirroring the event lifecycle (ADR 0001).
+ * Ciclo de vida da tarefa (ADR 0014). A tarefa precisa ser iniciada antes de ser concluída, pode voltar de
+ * "Em andamento" para "Pendente" (iniciada por engano) e pode ser cancelada enquanto estiver aberta.
+ * CONCLUIDA e CANCELADA são terminais, seguindo o ciclo de vida do evento (ADR 0001).
  */
 export const TASK_STATUS_TRANSITIONS: Record<TaskStatus, TaskStatus[]> = {
   PENDENTE: ["EM_ANDAMENTO", "CANCELADA"],

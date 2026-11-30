@@ -75,7 +75,7 @@ export interface RuleRepository {
   softDelete(id: string): Promise<RuleRecord>;
 }
 
-// Minimal event snapshot needed to evaluate conditions, decoupled from the Events module's full record shape.
+// Snapshot mínimo do evento necessário para avaliar as condições, desacoplado do formato completo do registro do módulo de eventos.
 export type RuleEvaluationEvent = {
   serviceType: EventType;
   guestsCount: number;

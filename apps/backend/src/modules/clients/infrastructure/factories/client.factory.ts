@@ -5,7 +5,7 @@ import { ClientService } from "../../application/ClientService.js";
 import { ClientController } from "../../presentation/controllers/ClientController.js";
 import { PrismaClientRepository } from "../repositories/PrismaClientRepository.js";
 
-// Exported so the events module can validate the event's client through its EventClientReader port.
+// Exportado para o módulo de eventos validar o cliente do evento pela porta EventClientReader.
 export const clientRepository = new PrismaClientRepository(prisma);
 const auditService = new AuditService(new PrismaAuditRepository(prisma));
 

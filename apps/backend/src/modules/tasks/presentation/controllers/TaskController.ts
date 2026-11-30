@@ -17,7 +17,7 @@ const createSchema = z.object({
   dueDate: z.coerce.date().optional(),
   assignedTeamId: z.string().min(1).optional(),
 });
-// Keys left out of the body stay undefined, so the service never touches omitted fields.
+// Chaves fora do corpo continuam undefined, então o service nunca mexe nos campos omitidos.
 const updateSchema = z.object({
   title: titleSchema.optional(),
   description: z.string().nullable().optional(),

@@ -60,9 +60,9 @@ const makeMatch = (overrides: Partial<MatchedRule> = {}): MatchedRule => ({
   ...overrides,
 });
 
-// Minimal fake transactional plumbing: a tx token groups staged writes; FakeTransactionRunner only
-// applies them to the backing in-memory fakes once the wrapped work resolves, mirroring
-// prisma.$transaction rolling back everything when the callback throws (no real database needed).
+// Infraestrutura transacional fake mínima: um token tx agrupa as gravações preparadas; o FakeTransactionRunner só
+// as aplica aos fakes em memória quando o trabalho envolvido termina com sucesso, imitando o
+// prisma.$transaction, que desfaz tudo quando o callback lança erro (sem precisar de banco real).
 type FakeTx = { commits: Array<() => void> };
 
 const makeFakeTransactionRunner = (): TransactionRunner => ({
@@ -74,8 +74,8 @@ const makeFakeTransactionRunner = (): TransactionRunner => ({
   }),
 }) as unknown as TransactionRunner;
 
-// Stateful fake: real idempotency/forced-reprocessing behaviour cannot be verified with
-// canned jest.fn() return values alone, it needs an in-memory store that persists across calls.
+// Fake com estado: o comportamento real de idempotência e reprocessamento forçado não pode ser verificado só com
+// valores de retorno fixos de jest.fn(); precisa de um armazenamento em memória que persista entre as chamadas.
 const makeRuleApplicationFake = (): RuleApplicationRepository => {
   const store = new Map<string, { id: string; eventId: string; ruleId: string; appliedAt: Date }>();
   const key = (eventId: string, ruleId: string) => `${eventId}:${ruleId}`;
@@ -418,8 +418,8 @@ describe("RuleEngineExecutionService", () => {
       listByRuleId: jest.fn(async () => [{ id: "tpl-1", ruleId: "rule-1", title: "Confirmar decoração", description: null, daysBeforeEvent: 7 }]),
     } as unknown as RuleTaskTemplateRepository;
     const audit = { record: jest.fn(async () => undefined) } as unknown as AuditService;
-    // Simulates a crash right before the idempotency marker is written: team assignment and task
-    // creation (the two earlier writes of this same rule application) must not survive either.
+    // Simula uma falha logo antes de gravar o marcador de idempotência: a atribuição de equipe e a criação
+    // da tarefa (as duas gravações anteriores desta mesma aplicação de regra) também não podem permanecer.
     const ruleApplications: RuleApplicationRepository = {
       listByEvent: jest.fn(async () => []),
       findByEventAndRule: jest.fn(async () => null),

@@ -32,7 +32,7 @@ export class DatabaseSeeder {
         await this.repository.linkRolePermission(roleId, permissionId);
         permissionIds.push(permissionId);
       }
-      // The seed runs on every deploy: a permission removed from the matrix must also leave the role in production.
+      // O seed roda a cada deploy: uma permissão removida da matriz também precisa sair do papel em produção.
       await this.repository.revokeRolePermissionsExcept(roleId, permissionIds);
     }
     return roleIds;
@@ -44,7 +44,7 @@ export class DatabaseSeeder {
     }
   }
 
-  // The password is only set on creation: rerunning the seed on every deploy must never reset a password changed in production.
+  // A senha só é definida na criação: rodar o seed de novo a cada deploy nunca pode redefinir uma senha alterada em produção.
   private async seedAdmin(adminRoleId: string, initialPassword: string | undefined): Promise<SeedResult> {
     const existingAdminId = await this.repository.findUserIdByEmail(ADMIN_EMAIL);
     const adminId = existingAdminId ?? (await this.createAdmin(initialPassword));

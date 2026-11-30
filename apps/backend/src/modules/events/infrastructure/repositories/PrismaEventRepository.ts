@@ -14,7 +14,7 @@ const eventInclude = {
   client: { select: { id: true, name: true, email: true, phone: true, deletedAt: true } },
 } as const;
 
-// Detail read only: the lineage (RF25) would add two joins per row to the list query.
+// Só na leitura do detalhe: a linhagem (RF25) acrescentaria dois joins por linha na consulta da lista.
 const eventDetailInclude = {
   ...eventInclude,
   sourceEvent: { select: { id: true, name: true, eventDate: true, deletedAt: true } },
@@ -36,7 +36,7 @@ export class PrismaEventRepository implements EventRepository, ReplicationEventS
     return this.prisma.event.findFirst({ where: { id, deletedAt: null }, include: eventDetailInclude }) as Promise<EventRecord | null>;
   }
 
-  // Event and contracted services in a single nested insert, inside the replication transaction.
+  // Evento e serviços contratados num único insert aninhado, dentro da transação da replicação.
   createReplica(input: CreateReplicaInput, tx: unknown) {
     const client = tx as PrismaClient;
     const { services, ...event } = input;

@@ -23,9 +23,9 @@ const taskRepository = new PrismaTaskRepository(prisma);
 const ruleApplicationRepository = new PrismaRuleApplicationRepository(prisma);
 const ruleTaskTemplateRepository = new PrismaRuleTaskTemplateRepository(prisma);
 const auditService = new AuditService(new PrismaAuditRepository(prisma));
-// Read-only reuse of the Events/Teams repositories and of Rules' own RuleEngineService instance
-// to execute rules — mirrors the pattern already used by RuleEvaluationController (rule.factory.ts):
-// no files in those modules are modified, only their existing public classes are instantiated/reused.
+// Reaproveitamento somente leitura dos repositórios de Events/Teams e da instância do RuleEngineService de Rules
+// para executar as regras, no mesmo padrão já usado pelo RuleEvaluationController (rule.factory.ts):
+// nenhum arquivo desses módulos é alterado, só as classes públicas existentes são instanciadas ou reaproveitadas.
 const eventReader = new PrismaEventRepository(prisma);
 const teamRepository = new PrismaTeamRepository(prisma);
 const eventTeamService = new EventTeamService(new PrismaEventTeamRepository(prisma), auditService);

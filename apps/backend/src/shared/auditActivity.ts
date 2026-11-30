@@ -40,8 +40,8 @@ const CLIENT_ACTION_VERBS: Record<string, string> = {
 
 type ActivityMessage = (subject: string, changes: AuditChanges) => string;
 
-// Labels are looked up defensively: audit_logs.changes is free JSON, so an unknown value is dropped
-// instead of being shown raw (KAN-78: the screen must never display stored enum codes).
+// Os rótulos são buscados de forma defensiva: audit_logs.changes é JSON livre, então um valor desconhecido é descartado
+// em vez de aparecer cru (KAN-78: a tela nunca pode mostrar códigos de enum gravados).
 function labelOf(labels: Record<string, string>, value: unknown) {
   return typeof value === "string" && Object.hasOwn(labels, value) ? labels[value] : undefined;
 }
@@ -56,7 +56,7 @@ function taskStatusChanged(subject: string, changes: AuditChanges) {
   return status ? `Tarefa '${subject}' marcada como ${status}` : `Tarefa '${subject}' atualizada`;
 }
 
-// One formatter per action instead of a nested ternary chain: adding an action is one line.
+// Um formatador por ação em vez de uma cadeia de ternários aninhados: adicionar uma ação é uma linha.
 const ACTIVITY_MESSAGES: Record<string, ActivityMessage> = {
   EVENT_CREATED: (subject) => `Evento '${subject}' criado`,
   EVENT_DELETED: (subject) => `Evento '${subject}' excluído`,
@@ -85,7 +85,7 @@ export function formatAuditActivityMessage({ action, changes, subject }: AuditAc
   const resolvedSubject = subject ?? changes?.name ?? changes?.title ?? after?.name ?? after?.title ?? changes?.eventName;
   const format = Object.hasOwn(ACTIVITY_MESSAGES, action) ? ACTIVITY_MESSAGES[action] : undefined;
   if (format) return format(resolvedSubject ?? GENERIC_SUBJECT, changes);
-  // Unmapped actions get a neutral sentence: the raw action/entity codes read like database commands
-  // to the user (KAN-78) and stay only in audit_logs for technical auditing.
+  // Ações sem mapeamento recebem uma frase neutra: os códigos crus de ação/entidade parecem comandos de banco
+  // para o usuário (KAN-78) e ficam só em audit_logs para a auditoria técnica.
   return resolvedSubject ? `${GENERIC_CHANGE_MESSAGE} em '${resolvedSubject}'` : GENERIC_CHANGE_MESSAGE;
 }

@@ -11,10 +11,10 @@ export type TaskRecord = {
   completedAt?: Date | null;
   status: TaskStatus;
   assignedTeamId: string | null;
-  // Moment the current team was assigned; null while unassigned. Feeds the average-assignment-time report.
+  // Momento em que a equipe atual foi atribuída; null enquanto não há equipe. Alimenta o relatório de tempo médio de atribuição.
   assignedAt?: Date | null;
   sourceRuleId: string | null;
-  // RF25: manual task of the source event this task was copied from (null when not a copy).
+  // RF25: tarefa manual do evento de origem da qual esta tarefa foi copiada (null quando não é cópia).
   sourceTaskId?: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -32,7 +32,7 @@ export type CreateTaskInput = {
   sourceTaskId?: string | null;
 };
 
-// Manual task = sourceRuleId null (no dedicated column). Title is optional-by-omission, never null.
+// Tarefa manual = sourceRuleId null (sem coluna própria). O título é opcional por omissão, nunca null.
 export type CreateManualTaskInput = {
   eventId: string;
   title: string;
@@ -41,7 +41,7 @@ export type CreateManualTaskInput = {
   assignedTeamId?: string | null;
 };
 
-// Omitted keys mean "leave untouched"; null clears (description, dueDate) or unassigns (assignedTeamId).
+// Chaves omitidas significam "não alterar"; null limpa (description, dueDate) ou remove a equipe (assignedTeamId).
 export type UpdateTaskDetailsInput = {
   title?: string;
   description?: string | null;
@@ -60,7 +60,7 @@ export type UpdateTaskInput = UpdateTaskDetailsInput & {
   assignedAt?: Date | null;
 };
 
-// Narrow read ports so this module does not depend on the full Events/Teams repository contracts.
+// Portas de leitura enxutas, para este módulo não depender dos contratos completos dos repositórios de Events/Teams.
 export interface TaskEventReader {
   findById(id: string): Promise<{ id: string; status: string; deletedAt: Date | null } | null>;
 }
@@ -80,12 +80,12 @@ export type TaskReferenceReaders = {
 };
 
 export interface TaskRepository {
-  // tx (optional): when provided, the insert participates in the caller's Prisma transaction
-  // instead of auto-committing on its own (see RuleEngineExecutionService.applyRules).
+  // tx (opcional): quando informado, o insert participa da transação Prisma de quem chamou
+  // em vez de ser confirmado sozinho (ver RuleEngineExecutionService.applyRules).
   create(input: CreateTaskInput, tx?: unknown): Promise<TaskRecord>;
   findById(id: string): Promise<TaskRecord | null>;
   list(filter: TaskListFilter): Promise<TaskRecord[]>;
-  // Includes every task for the event, including cancelled, completed and soft-deleted rows.
+  // Inclui todas as tarefas do evento, inclusive as canceladas, concluídas e excluídas (soft delete).
   listAllByEventId(eventId: string): Promise<TaskRecord[]>;
   update(id: string, input: UpdateTaskInput): Promise<TaskRecord>;
   softDelete(id: string): Promise<void>;
@@ -104,25 +104,25 @@ export type RuleApplicationView = {
   appliedAt: Date;
 };
 
-// Idempotency guard: find/create/remove by (eventId, ruleId) instead of by its own id, since
-// callers only ever reason about "has this rule already been applied to this event".
+// Proteção de idempotência: busca, cria e remove por (eventId, ruleId) em vez do próprio id, porque
+// quem chama só quer saber "esta regra já foi aplicada a este evento?".
 export interface RuleApplicationRepository {
   listByEvent(eventId: string): Promise<RuleApplicationView[]>;
   findByEventAndRule(eventId: string, ruleId: string): Promise<RuleApplicationRecord | null>;
-  // tx (optional): see TaskRepository.create above — keeps this write inside the same transaction.
+  // tx (opcional): ver TaskRepository.create acima; mantém esta gravação dentro da mesma transação.
   create(eventId: string, ruleId: string, tx?: unknown): Promise<RuleApplicationRecord>;
   remove(eventId: string, ruleId: string): Promise<void>;
 }
 
-// Read-only projection of RuleTaskTemplate: Part 1's RuleRepository/RuleEngineService does not
-// expose templates, so this module reads the table directly instead of touching Part 1's code.
+// Projeção somente leitura de RuleTaskTemplate: o RuleRepository/RuleEngineService da Parte 1 não
+// expõe os templates, então este módulo lê a tabela diretamente em vez de mexer no código da Parte 1.
 export type RuleTaskTemplateRecord = {
   id: string;
   ruleId: string;
   title: string;
   description: string | null;
   daysBeforeEvent: number | null;
-  // Team specialty that receives the generated task (null: no automatic assignment).
+  // Especialidade da equipe que recebe a tarefa gerada (null: sem atribuição automática).
   specialty?: string | null;
 };
 

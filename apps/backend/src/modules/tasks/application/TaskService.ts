@@ -120,7 +120,7 @@ export class TaskService {
 
   async updateStatus(id: string, status: TaskStatus, actorId: string) {
     const task = await this.get(id);
-    // ADR 0014: the backend owns the lifecycle; the board only offers the next valid statuses.
+    // ADR 0014: o backend é dono do ciclo de vida; o quadro só oferece os próximos status válidos.
     if (TERMINAL_TASK_STATUSES.has(task.status)) {
       throw new TaskManagementError("Tarefas concluídas ou canceladas não podem mudar de status");
     }
@@ -128,7 +128,7 @@ export class TaskService {
     if (!canTransitionTaskStatus(task.status, status)) {
       throw new TaskManagementError(`Transição de status inválida: de ${TASK_STATUS_LABELS[task.status]} para ${TASK_STATUS_LABELS[status]}`);
     }
-    // A closed event only lets its leftover open tasks be cancelled, so they stop counting as open.
+    // Um evento encerrado só permite cancelar as tarefas que ficaram abertas, para elas deixarem de contar como abertas.
     const event = await this.readers.events.findById(task.eventId);
     if (event && TERMINAL_EVENT_STATUSES.has(event.status) && status !== "CANCELADA") {
       throw new TaskManagementError("Em eventos concluídos ou cancelados, as tarefas em aberto só podem ser canceladas");
@@ -160,12 +160,12 @@ function assertTaskEditable(task: EditableTask, input: UpdateTaskDetailsInput) {
     throw new TaskManagementError("Tarefas concluídas ou canceladas não podem ser editadas");
   }
   if (task.sourceRuleId && input.title !== undefined && input.title !== task.title) {
-    // The title is the rule engine's idempotency key: renaming would make it regenerate the task.
+    // O título é a chave de idempotência do motor de regras: renomear faria o motor gerar a tarefa de novo.
     throw new TaskManagementError("O título de uma tarefa gerada por regra não pode ser alterado");
   }
 }
 
-// Only the fields that really change go to the repository and to the audit trail (before/after).
+// Só os campos que realmente mudam vão para o repositório e para a trilha de auditoria (antes/depois).
 function collectTaskChanges(task: EditableTask, input: UpdateTaskDetailsInput, teamChanged: boolean) {
   const data: UpdateTaskInput = {};
   const before: Record<string, unknown> = {};

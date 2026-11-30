@@ -8,7 +8,7 @@ const previewQuerySchema = z.object({
   endDate: dateSchema.nullable().optional().default(null),
 });
 
-// dueDate keeps the difference between "omitted" (recalculate from the source) and null (no deadline).
+// dueDate mantém a diferença entre "omitido" (recalcular a partir da origem) e null (sem prazo).
 const replicatedTaskSchema = z.object({
   sourceTaskId: z.string().min(1).max(36),
   title: z.string().trim().min(1).max(150).optional(),

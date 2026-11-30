@@ -26,7 +26,7 @@ const VALID_STATUS_TRANSITIONS: Record<string, string[]> = {
 
 const STATUSES_REQUIRING_CANCEL_REASON: ReadonlySet<string> = new Set(["CONFIRMADO", "EM_ANDAMENTO"]);
 
-// Status machine (VALID_STATUS_TRANSITIONS), mandatory reason for sensitive changes and guest limit (RN03).
+// Máquina de status (VALID_STATUS_TRANSITIONS), motivo obrigatório em mudanças sensíveis e limite de convidados (RN03).
 function assertValidUpdate(event: Pick<EventRecord, "status">, input: UpdateEventInput) {
   if (input.status && input.status !== event.status && !VALID_STATUS_TRANSITIONS[event.status]?.includes(input.status)) {
     throw new EventManagementError("transição de status inválida");
@@ -72,8 +72,8 @@ export class EventManagementService {
     return event;
   }
 
-  // Creation rules shared with RF25 (EventReplicationService) so a replica is held to exactly the
-  // same constraints as a brand-new event: future date, guest limits (RN03) and an active client.
+  // Regras de criação compartilhadas com o RF25 (EventReplicationService), para uma réplica seguir exatamente
+  // as mesmas restrições de um evento novo: data futura, limites de convidados (RN03) e cliente ativo.
   async assertCanCreate(input: CreateEventInput): Promise<void> {
     if (input.eventDate.getTime() < Date.now()) {
       throw new EventManagementError("A data do evento não pode estar no passado");
@@ -107,8 +107,8 @@ export class EventManagementService {
     if (!event) throw new EventManagementError(EVENT_NOT_FOUND);
 
     assertValidUpdate(event, input);
-    // Partial update: an omitted clientId keeps the current client (status changes from the Event Hub send
-    // only the status). When sent, it must point to an active client; the change is audited in EVENT_UPDATED.
+    // Atualização parcial: clientId omitido mantém o cliente atual (as mudanças de status da Central do evento enviam
+    // só o status). Quando enviado, precisa apontar para um cliente ativo; a troca é auditada em EVENT_UPDATED.
     if (input.clientId !== undefined) await this.assertClientAvailable(input.clientId);
 
     const updated = await this.events.update(id, input);
@@ -120,11 +120,11 @@ export class EventManagementService {
       changes: { before: event, after: updated },
       reason: input.reason,
     });
-    // Automatic trigger (decision): confirming an event kicks off Rule Engine Part 2. Failures here
-    // are logged, not rethrown: the event update above already committed and was audited, so a 500
-    // here would be misleading (the confirmation itself succeeded). The absence of a RuleApplication
-    // row for this event is itself the signal that reprocessing is needed, via the manual
-    // POST /api/v1/events/:id/apply-rules endpoint (Part 2) once someone notices and reprocesses.
+    // Disparo automático (decisão): confirmar um evento inicia a Parte 2 do motor de regras. Falhas aqui
+    // são registradas em log, não relançadas: a atualização do evento acima já foi gravada e auditada, então um 500
+    // aqui seria enganoso (a confirmação em si deu certo). A ausência de um registro de RuleApplication
+    // para este evento já é o sinal de que é preciso reprocessar, pelo endpoint manual
+    // POST /api/v1/events/:id/apply-rules (Parte 2), quando alguém perceber e reprocessar.
     if (input.status === "CONFIRMADO" && event.status !== "CONFIRMADO") await this.triggerRuleEngine(id, actorId);
     return updated;
   }
@@ -159,7 +159,7 @@ export class EventManagementService {
     return this.events.listDeleted();
   }
 
-  // Restores a soft-deleted event exactly as it was (same status, services, teams and tasks).
+  // Restaura um evento excluído (soft delete) exatamente como estava (mesmo status, serviços, equipes e tarefas).
   async restore(id: string, actorId: string) {
     const deleted = await this.events.findDeletedById(id);
     if (!deleted) {
