@@ -4,23 +4,23 @@ import { getApiErrorMessage } from '../api/apiError'
 export type LoadStatus = 'loading' | 'ready' | 'error'
 
 interface UseInitialLoadOptions<T> {
-  /** Applies the fetched data to the screen state. Never called for a response that is no longer current. */
+  /** Aplica os dados buscados ao estado da tela. Nunca é chamado para uma resposta que já não é a atual. */
   onData: (data: T) => void
-  /** Message shown when the API does not send one. */
+  /** Mensagem exibida quando a API não envia uma. */
   errorMessage: string
-  /** Serialized filters: when it changes the data is fetched again without going back to loading. */
+  /** Filtros serializados: quando muda, os dados são buscados de novo sem voltar para o carregamento. */
   key?: string
-  /** While false nothing is requested (for example, a tab that is not open). */
+  /** Enquanto for falso, nada é requisitado (por exemplo, uma aba que não está aberta). */
   enabled?: boolean
 }
 
 type LoadState = { status: LoadStatus; message: string }
 
 /**
- * KAN-79: tracks the first load of a screen so it never renders placeholder data (zeroed totals, empty
- * lists) before the API answers. Only the first load goes through 'loading'; after that, reloads caused by
- * a new key keep the current data on screen and a failure is reported as refreshError instead of error.
- * Late responses for an old key are discarded.
+ * KAN-79: acompanha a primeira carga de uma tela para ela nunca exibir dados provisórios (totais zerados, listas
+ * vazias) antes da resposta da API. Só a primeira carga passa por 'loading'; depois disso, as recargas causadas
+ * por uma nova key mantêm os dados atuais na tela e uma falha é informada como refreshError em vez de error.
+ * Respostas atrasadas de uma key antiga são descartadas.
  */
 export function useInitialLoad<T>(fetcher: () => Promise<T>, { onData, errorMessage, key = '', enabled = true }: UseInitialLoadOptions<T>) {
   const [state, setState] = useState<LoadState>({ status: 'loading', message: '' })
@@ -52,9 +52,9 @@ export function useInitialLoad<T>(fetcher: () => Promise<T>, { onData, errorMess
 
   return {
     status: state.status,
-    /** Failure of the first load: the screen has no data to show. */
+    /** Falha da primeira carga: a tela não tem dados para mostrar. */
     error: state.status === 'error' ? state.message : '',
-    /** Failure of a later reload: the previous data stays on screen. */
+    /** Falha de uma recarga posterior: os dados anteriores continuam na tela. */
     refreshError: state.status === 'ready' ? state.message : '',
     retry,
   }

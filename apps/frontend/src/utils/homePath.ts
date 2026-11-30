@@ -1,6 +1,6 @@
 export const NO_ACCESS_PATH = '/sem-acesso'
 
-// Same order as the side menu (InternalLayout): the home page is the first entry the user can open.
+// Mesma ordem do menu lateral (InternalLayout): a página inicial é o primeiro item que o usuário pode abrir.
 const MENU_PAGES: Array<{ path: string; permission: string }> = [
   { path: '/', permission: 'dashboard:view' },
   { path: '/reports', permission: 'reports:view' },
@@ -17,7 +17,7 @@ const MENU_PAGES: Array<{ path: string; permission: string }> = [
 
 type UserWithPermissions = { roles?: Array<{ permissions: string[] }> }
 
-/** Where a signed-in user goes after login or when a page is not allowed for their roles. */
+/** Para onde vai o usuário logado depois do login ou quando uma página não é permitida para os papéis dele. */
 export function getHomePath(user: UserWithPermissions) {
   const permissions = new Set(user.roles?.flatMap((role) => role.permissions) ?? [])
   return MENU_PAGES.find((page) => permissions.has(page.permission))?.path ?? NO_ACCESS_PATH

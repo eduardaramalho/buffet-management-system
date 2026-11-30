@@ -1,4 +1,4 @@
-// Same limit enforced by the API (422 when exceeded); validating here gives a friendly message first.
+// Mesmo limite aplicado pela API (422 quando ultrapassado); validar aqui mostra antes uma mensagem amigável.
 export const MAX_PERIOD_DAYS = 366
 const MAX_PERIOD_MS = MAX_PERIOD_DAYS * 24 * 60 * 60 * 1000
 
@@ -21,7 +21,7 @@ export function currentMonthRange(today: Date = new Date()): PeriodInput {
   }
 }
 
-/** Inclusive range in the user's local time zone: start of the first day to the end of the last day. */
+/** Intervalo inclusivo no fuso local do usuário: do início do primeiro dia ao fim do último dia. */
 export function toApiPeriod(period: PeriodInput): ApiPeriod {
   return { from: parseInputDate(period.from, false).toISOString(), to: parseInputDate(period.to, true).toISOString() }
 }

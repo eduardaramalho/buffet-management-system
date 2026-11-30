@@ -1,6 +1,6 @@
 const pad = (value: number) => String(value).padStart(2, '0')
 
-// <input type="datetime-local"> works in local time; toISOString() alone would shift the value to UTC.
+// <input type="datetime-local"> trabalha no horário local; só o toISOString() deslocaria o valor para UTC.
 export function toDateInput(value?: string | null): string {
   if (!value) return ''
   const date = new Date(value)

@@ -1,4 +1,4 @@
-// ADR 0017: same limit as the backend (TASK_COMMENT_MAX_LENGTH).
+// ADR 0017: mesmo limite do backend (TASK_COMMENT_MAX_LENGTH).
 export const TASK_COMMENT_MAX_LENGTH = 2000
 
 export type TaskComment = {

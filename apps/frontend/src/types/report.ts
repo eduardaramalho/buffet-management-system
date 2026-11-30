@@ -13,7 +13,7 @@ type ApiPeriod = { from: string; to: string }
 export type Pagination = { page: number; pageSize: number; totalItems: number; totalPages: number }
 export type PageParams = { page: number; pageSize: number }
 
-// '' means "all" (empty select); the API layer drops empty values before sending the request.
+// '' significa "todos" (select vazio); a camada de API descarta os valores vazios antes de enviar a requisição.
 export type EventReportFilters = { status?: EventStatus | ''; serviceType?: EventType | ''; clientId?: string }
 export type TaskReportFilters = { status?: TaskStatus | ''; teamId?: string; origin?: TaskOrigin | '' }
 

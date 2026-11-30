@@ -1,6 +1,6 @@
 import type { EventStatus, EventType } from './event'
 
-// RF25 (ADR 0008): contracts of GET /events/:id/replication-preview and POST /events/:id/replicate.
+// RF25 (ADR 0008): contratos do GET /events/:id/replication-preview e do POST /events/:id/replicate.
 
 export type TeamUnavailableReason = 'NOT_FOUND' | 'INACTIVE' | 'SCHEDULE_CONFLICT'
 
@@ -44,7 +44,7 @@ export type ReplicationPreview = {
   teams: ReplicationPreviewTeam[]
 }
 
-// dueDate omitted = the API recalculates it from the source; null = no deadline.
+// dueDate omitido = a API recalcula a partir da origem; null = sem prazo.
 export type ReplicatedTaskInput = { sourceTaskId: string; title?: string; dueDate?: string | null }
 
 export type ReplicateEventInput = {

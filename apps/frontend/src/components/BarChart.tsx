@@ -3,7 +3,7 @@ export type BarChartItem = { label: string; value: number; color?: string }
 type BarChartProps = {
   title: string
   items: BarChartItem[]
-  /** Fixed scale (e.g. 100 for percentages); defaults to the largest value. */
+  /** Escala fixa (ex.: 100 para percentuais); por padrão, o maior valor. */
   max?: number
   format?: (value: number) => string
 }

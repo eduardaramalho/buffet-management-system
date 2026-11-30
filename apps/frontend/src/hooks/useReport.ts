@@ -4,10 +4,10 @@ import { getApiErrorMessage } from '../api/apiError'
 type Settled<T> = { requestKey: string; data?: T; error: string }
 
 /**
- * Loads a report whenever its key (serialized filters) changes. Loading is derived from comparing the
- * settled key with the current one, so the effect never sets state synchronously; the previous data stays
- * on screen while the next request runs, and late responses for an old key are discarded.
- * A null key means the filters are invalid and nothing is requested.
+ * Carrega um relatório sempre que a key (filtros serializados) muda. O carregamento é derivado da comparação
+ * entre a key já resolvida e a atual, então o efeito nunca altera o estado de forma síncrona; os dados anteriores
+ * continuam na tela enquanto a próxima requisição roda, e respostas atrasadas de uma key antiga são descartadas.
+ * Uma key null significa que os filtros são inválidos e nada é requisitado.
  */
 export function useReport<T>(load: () => Promise<T>, key: string | null) {
   const [reloadCount, setReloadCount] = useState(0)

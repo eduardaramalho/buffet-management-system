@@ -17,7 +17,7 @@ vi.mock('../api/teamsApi', () => ({ listTeams: vi.fn(), listTeamsByEvent: vi.fn(
 vi.mock('../api/rulesApi', () => ({ applyEventRules: vi.fn(), getEventRuleMatches: vi.fn(), listEventRuleApplications: vi.fn() }))
 const auth = vi.hoisted(() => ({ permissions: ['events:read', 'events:update', 'rules:apply'] }))
 vi.mock('../contexts/useAuth', () => ({ useAuth: () => ({ user: { roles: [{ permissions: auth.permissions }] } }) }))
-// The dialog has its own tests; here only its contract with the page matters (open, close, hand over the replica).
+// O diálogo tem testes próprios; aqui só importa o contrato dele com a página (abrir, fechar, entregar a réplica).
 vi.mock('../components/ReplicateEventDialog', () => ({
   ReplicateEventDialog: ({ source, onClose, onReplicated }: { source: Event; onClose: () => void; onReplicated: (replica: Event) => void }) => <div role="dialog" aria-label="Replicar evento">
     <span>Base: {source.name}</span>

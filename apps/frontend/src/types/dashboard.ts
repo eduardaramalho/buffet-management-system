@@ -4,7 +4,7 @@ import type { TaskStatus } from './task'
 export type DashboardSummary = {
   eventsThisMonth: number
   pendingTasks: number
-  /** Open tasks past their deadline (same rule as the reports). */
+  /** Tarefas abertas com o prazo vencido (mesma regra dos relatórios). */
   overdueTasks: number
   activeTeams: number
   completedOnTimePercentage: number | null

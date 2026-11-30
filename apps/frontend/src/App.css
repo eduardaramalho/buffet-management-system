@@ -182,7 +182,7 @@ nav[aria-label="Paginação"] { display: flex; justify-content: flex-end; align-
 .route-error h1 { margin: 0; font: 800 18px 'Manrope', sans-serif; }
 .route-error .form-actions { align-items: center; }
 .route-error .link-button { margin-top: 0; }
-/* RF25: replication dialog and lineage in the Event Hub */
+/* RF25: diálogo de replicação e linhagem na Central do evento */
 .event-lineage { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: var(--slate-600); font-size: 12px; }.event-lineage svg { width: 14px; height: 14px; }.event-lineage a { color: var(--blue-600); font-weight: 700; }
 .event-header-actions .outline svg { margin-right: 4px; }.copied-task { color: var(--blue-600) !important; }
 .replicate-review { display: grid; gap: 14px; }.replicate-review h3 { margin: 18px 0 0; font: 800 16px 'Manrope', sans-serif; }.replicate-review h4 { margin: 8px 0 0; font: 800 14px 'Manrope', sans-serif; }.replicate-notice { margin-bottom: 0; }

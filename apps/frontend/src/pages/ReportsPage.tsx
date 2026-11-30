@@ -18,7 +18,7 @@ export function ReportsPage() {
   const [tab, setTab] = useState<ReportKind>('events')
   const [periodInput, setPeriodInput] = useState<PeriodInput>(() => currentMonthRange())
   const periodError = validatePeriod(periodInput)
-  // Invalid periods never reach the API: panels receive null and keep showing the last valid result.
+  // Períodos inválidos nunca chegam à API: os painéis recebem null e continuam mostrando o último resultado válido.
   const period = periodError ? null : toApiPeriod(periodInput)
 
   return <main className="app-shell reports-page">

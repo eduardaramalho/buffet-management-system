@@ -26,13 +26,13 @@ const unavailableReason = (team: ReplicationPreviewTeam) => {
   return team.reason === 'INACTIVE' ? 'Equipe inativa' : 'Equipe removida'
 }
 
-// Used only after the user edits a deadline; until then the API flag (dueDateInPast) is the reference.
+// Usado só depois que o usuário edita um prazo; até lá, a referência é a flag da API (dueDateInPast).
 const isPast = (value: string) => Boolean(value) && new Date(value).getTime() < Date.now()
 
 /**
- * RF25 (ADR 0008): two steps. 1) the new event data, prefilled from the source and fully editable
- * (name and date always typed again); 2) an attention step to review the copied manual tasks and teams.
- * Deadlines and team availability come from the API preview, so no business rule is duplicated here.
+ * RF25 (ADR 0008): duas etapas. 1) os dados do novo evento, preenchidos a partir da origem e totalmente editáveis
+ * (nome e data sempre digitados de novo); 2) uma etapa de atenção para revisar as tarefas manuais e as equipes copiadas.
+ * Prazos e disponibilidade das equipes vêm da prévia da API, então nenhuma regra de negócio é duplicada aqui.
  */
 export function ReplicateEventDialog({ source, onClose, onReplicated }: Readonly<ReplicateEventDialogProps>) {
   const [step, setStep] = useState<'data' | 'review'>('data')
@@ -55,7 +55,7 @@ export function ReplicateEventDialog({ source, onClose, onReplicated }: Readonly
   useEffect(() => { void listServices().then(setServices).catch((cause) => setError(getApiErrorMessage(cause, 'Não foi possível carregar os serviços'))) }, [])
   useEffect(() => { void listClients().then(setClients).catch((cause) => setError(getApiErrorMessage(cause, 'Não foi possível carregar os clientes'))) }, [])
 
-  // Only services still in the catalog are offered; removed ones are reported by the preview warnings.
+  // Só são oferecidos os serviços que continuam no catálogo; os removidos aparecem nos avisos da prévia.
   const activeSelectedServices = services.filter((service) => selectedServices[service.id] !== undefined)
   const toggleService = (service: Service) => setSelectedServices((current) => {
     const next = { ...current }
@@ -93,7 +93,7 @@ export function ReplicateEventDialog({ source, onClose, onReplicated }: Readonly
 
   const updateTask = (sourceTaskId: string, changes: Partial<TaskDraft>) => setTaskDrafts((current) => ({ ...current, [sourceTaskId]: { ...current[sourceTaskId], ...changes } }))
 
-  // A 409 means a team became busy after the preview: refresh only the teams, keeping the task edits.
+  // Um 409 indica que uma equipe ficou ocupada depois da prévia: atualiza só as equipes e mantém as edições das tarefas.
   const refreshTeams = async () => {
     const data = await loadPreview()
     setPreview((current) => (current ? { ...current, teams: data.teams } : data))
@@ -109,7 +109,7 @@ export function ReplicateEventDialog({ source, onClose, onReplicated }: Readonly
       return
     }
 
-    // Only what the user changed is sent: an omitted deadline is recalculated by the API from the source.
+    // Só vai o que o usuário alterou: um prazo omitido é recalculado pela API a partir da origem.
     const tasks: ReplicatedTaskInput[] = chosenTasks.map((task) => {
       const draft = taskDrafts[task.sourceTaskId]
       return {

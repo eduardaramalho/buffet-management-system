@@ -43,7 +43,7 @@ export function ClientForm({ client, onClose, onSaved }: Readonly<ClientFormProp
     if (!validation.submit()) return
     setSubmitting(true)
     try {
-      // The API normalizes the document (removes punctuation) and checks it again, so it is sent as typed.
+      // A API normaliza o documento (remove a pontuação) e o valida de novo, por isso ele é enviado como foi digitado.
       const input = { type, name: name.trim(), document: optional(documentNumber), email: optional(email), phone: optional(phone), notes: optional(notes) }
       const saved = client ? await updateClient(client.id, input) : await createClient(input)
       toast.success(client ? 'Cliente atualizado.' : 'Cliente cadastrado.')

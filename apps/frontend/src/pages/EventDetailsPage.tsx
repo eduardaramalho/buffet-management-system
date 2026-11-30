@@ -136,7 +136,7 @@ function EventCentral({ id }: Readonly<{ id: string }>) {
     setActionError('')
     try {
       const updated = await updateEvent(event.id, { status, ...(reason ? { reason } : {}) })
-      // The PUT answer has no RF25 lineage (only the detail read has it) and a status change never alters it.
+      // A resposta do PUT não traz a linhagem do RF25 (só a leitura do detalhe traz) e a troca de status nunca a altera.
       setEventState({ status: 'ready', data: { ...updated, sourceEvent: event.sourceEvent, replicas: event.replicas } })
       setCancelOpen(false); setMenuOpen(false); setCancelReason('')
       if (status === 'CONFIRMADO') await Promise.allSettled([loadTasks(), loadTeams(), loadRules(updated.status)])
@@ -188,7 +188,7 @@ function EventCentral({ id }: Readonly<{ id: string }>) {
   </main>
 }
 
-// The client comes embedded in GET /events/:id, so this block needs no extra request or permission.
+// O cliente vem embutido no GET /events/:id, então este bloco não precisa de requisição nem permissão extra.
 const TASK_BADGE_TONES: Record<Task['status'], 'active' | 'inactive' | 'viewer'> = { PENDENTE: 'viewer', EM_ANDAMENTO: 'viewer', CONCLUIDA: 'active', CANCELADA: 'inactive' }
 
 function taskDeadline(task: Task) {
@@ -210,7 +210,7 @@ function ClientPanel({ client }: Readonly<{ client: Event['client'] }>) {
     <div className="team-row"><span className="team-avatar"><Icon name="contact" /></span><div><strong>{client.name}</strong>{client.email && <small>{client.email}</small>}{client.phone && <small>{client.phone}</small>}{!client.email && !client.phone && <small>Sem contato cadastrado</small>}</div>{client.deletedAt && <Badge tone="inactive">Cliente inativo</Badge>}</div></section>
 }
 
-// RF25: events created using this one as the base (lineage kept by Event.sourceEventId).
+// RF25: eventos criados a partir deste como base (linhagem mantida por Event.sourceEventId).
 function ReplicasPanel({ replicas }: Readonly<{ replicas: NonNullable<Event['replicas']> }>) {
   return <section className="event-panel"><div className="panel-heading"><h2>Eventos criados a partir deste</h2></div><ul className="applied-rule-list">{replicas.map((replica) => <li key={replica.id}><Icon name="copy" /><div><Link to={`/events/${replica.id}`}>{replica.name}</Link><small>{formatShortDate(replica.eventDate)} · {EVENT_STATUS_LABELS[replica.status]}</small></div></li>)}</ul></section>
 }

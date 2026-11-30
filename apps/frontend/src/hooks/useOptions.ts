@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 
 /**
- * Loads select options once. Returns null while loading or when the user cannot read them (e.g. 403),
- * so the filter is simply hidden instead of breaking the report.
+ * Carrega as opções de um select uma única vez. Retorna null durante a carga ou quando o usuário não pode
+ * lê-las (ex.: 403), assim o filtro apenas fica oculto em vez de quebrar o relatório.
  */
 export function useOptions<T>(load: () => Promise<T[]>): T[] | null {
   const [options, setOptions] = useState<T[] | null>(null)

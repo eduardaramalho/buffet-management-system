@@ -83,7 +83,7 @@ export function EventForm({ event, onClose, onCreated, onUpdated }: Readonly<Eve
     customSelected, customLabel: otherService ? selected[otherService.id] ?? '' : '',
   })
   const selectedCount = services.filter((service) => selected[service.id] !== undefined).length
-  // A soft-deleted client is not listed by the API; keep it selectable so editing an old event does not lose the link.
+  // A API não lista cliente excluído (soft delete); ele continua selecionável para a edição de um evento antigo não perder o vínculo.
   const linkedInactiveClient = event && !clients.some((client) => client.id === event.client.id) ? event.client : null
   const clientName = clients.find((client) => client.id === clientId)?.name ?? (linkedInactiveClient?.id === clientId ? linkedInactiveClient.name : '')
 
@@ -140,7 +140,7 @@ export function EventForm({ event, onClose, onCreated, onUpdated }: Readonly<Eve
     setSubmitting(true)
     try {
       const input = { name: data.name, eventDate: new Date(eventDate).toISOString(), endDate: null, location: data.location, serviceType: data.serviceType, guestsCount: Number(guestsCount), observations: data.observations || null }
-      // On update clientId is sent only when it changes: the API rejects inactive clients, and an old event may still point to one.
+      // Na edição, clientId só é enviado quando muda: a API recusa cliente inativo, e um evento antigo ainda pode apontar para um.
       const updateInput = event && clientId !== event.clientId ? { ...input, clientId } : input
       const saved = event ? await updateEvent(event.id, updateInput) : await createEvent({ ...input, clientId })
       await persistServices(saved.id)
