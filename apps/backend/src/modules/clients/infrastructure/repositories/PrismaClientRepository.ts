@@ -12,7 +12,7 @@ import type {
 const UNIQUE_VIOLATION = "P2002";
 const TERMINAL_EVENT_STATUSES = ["CONCLUIDO", "CANCELADO"] as const;
 
-// The service checks for duplicates before writing; this covers the race where two requests pass that check.
+// O service verifica duplicidade antes de gravar; isto cobre a concorrência em que duas requisições passam por essa verificação.
 const translateUniqueViolation = (error: unknown): never => {
   if ((error as { code?: string })?.code === UNIQUE_VIOLATION) throw new ClientConflictError("Já existe um cliente com este documento");
   throw error;
@@ -54,7 +54,7 @@ export class PrismaClientRepository implements ClientRepository {
     });
   }
 
-  // Documents are stored without punctuation, so the term is normalized before matching "529.982" against "52998224725".
+  // Os documentos são gravados sem pontuação, então o termo é normalizado antes de comparar "529.982" com "52998224725".
   private searchConditions(search: string) {
     const document = normalizeDocument(search);
     return [

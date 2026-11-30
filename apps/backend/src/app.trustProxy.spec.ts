@@ -6,7 +6,7 @@ describe("API behind a reverse proxy", () => {
   let app: Express;
 
   beforeAll(async () => {
-    // Static imports are evaluated before this file's body (ESM), so the variable is set before a dynamic import.
+    // Imports estáticos são avaliados antes do corpo deste arquivo (ESM), então a variável é definida antes de um import dinâmico.
     process.env.TRUST_PROXY = "1";
     ({ default: app } = await import("./app.js"));
   });

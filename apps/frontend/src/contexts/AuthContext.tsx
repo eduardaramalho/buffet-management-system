@@ -6,7 +6,7 @@ import type { AuthUser, Session } from '../types'
 type AuthContextValue = {
   user: AuthUser | null
   loading: boolean
-  /** True while the page load tries to resume the session from the refresh token cookie (ADR 0020). */
+  /** Verdadeiro enquanto o carregamento da página tenta retomar a sessão pelo cookie do refresh token (ADR 0020). */
   restoring: boolean
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>

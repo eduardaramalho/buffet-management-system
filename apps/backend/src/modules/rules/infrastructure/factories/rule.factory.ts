@@ -10,8 +10,8 @@ import { PrismaTransactionRunner } from "../../../../shared/infrastructure/Prism
 
 const ruleRepository = new PrismaRuleRepository(prisma);
 const auditService = new AuditService(new PrismaAuditRepository(prisma));
-// Read-only reuse of the Events repository to resolve an event snapshot for rule evaluation;
-// no Events module files are modified, only its existing repository is instantiated here.
+// Reaproveitamento somente leitura do repositório de Events para resolver o snapshot do evento na avaliação de regras;
+// nenhum arquivo do módulo de eventos é alterado, só o repositório existente é instanciado aqui.
 const eventReader = new PrismaEventRepository(prisma);
 const transactionRunner = new PrismaTransactionRunner(prisma);
 

@@ -24,7 +24,7 @@ export function ServiceForm({ service, onClose, onSaved }: Readonly<ServiceFormP
     if (!data) return
     setSubmitting(true)
     try {
-      // Uniqueness (409) and the protection of "Outro" are enforced by the API; its message is shown as is.
+      // A unicidade (409) e a proteção do "Outro" são garantidas pela API; a mensagem dela é exibida como veio.
       const saved = service ? await updateService(service.id, data.name) : await createService(data.name)
       toast.success(service ? 'Serviço atualizado.' : 'Serviço criado.')
       onSaved(saved)

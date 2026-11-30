@@ -2,9 +2,9 @@ const TRUST_PROXY_PATTERN = /^\d+$/;
 const PROXY_TRUST_DISABLED = 0;
 
 /**
- * Number of reverse proxies in front of the API (ADR 0011). Express uses it to read the real client
- * IP from X-Forwarded-For, which the rate limiters depend on. A hop count is used instead of `true`
- * because `true` would trust any X-Forwarded-For sent by the client and let it bypass the limits.
+ * Número de proxies reversos na frente da API (ADR 0011). O Express usa esse valor para ler o IP real do cliente
+ * no X-Forwarded-For, do qual os rate limiters dependem. Usa-se a contagem de saltos em vez de `true`
+ * porque `true` confiaria em qualquer X-Forwarded-For enviado pelo cliente e permitiria burlar os limites.
  */
 export const parseTrustProxy = (value: string | undefined): number => {
   const normalized = value?.trim() ?? "";

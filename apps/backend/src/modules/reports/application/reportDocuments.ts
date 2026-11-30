@@ -13,8 +13,8 @@ import type {
 } from "../domain/report.types.js";
 import { formatDate, formatDateTime, formatMinutes, formatOptionalDateTime, formatPercentage } from "./reportFormat.js";
 
-// Builds the format-agnostic ReportDocument from report DTOs: labels, local dates and column order live
-// here, so CSV and PDF exporters only care about their own file format.
+// Monta o ReportDocument, independente de formato, a partir dos DTOs do relatório: rótulos, datas locais e ordem das
+// colunas ficam aqui, para os exportadores de CSV e PDF cuidarem só do próprio formato de arquivo.
 
 type Header = Pick<ReportDocument, "periodLabel" | "generatedAtLabel">;
 

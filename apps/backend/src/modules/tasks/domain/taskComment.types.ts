@@ -1,11 +1,11 @@
-// ADR 0017: comments on a task. Same limit in the Zod schema and in the frontend form.
+// ADR 0017: comentários de uma tarefa. Mesmo limite no schema Zod e no formulário do frontend.
 export const TASK_COMMENT_MAX_LENGTH = 2000;
 
 export type TaskCommentRecord = {
   id: string;
   taskId: string;
   authorId: string;
-  // Denormalized for the response only: the board shows who wrote it without a second request.
+  // Desnormalizado só para a resposta: o quadro mostra quem escreveu sem uma segunda requisição.
   authorName: string;
   body: string;
   createdAt: Date;
@@ -18,7 +18,7 @@ export type CreateTaskCommentInput = {
 };
 
 export interface TaskCommentRepository {
-  // Oldest first, soft-deleted rows excluded.
+  // Mais antigos primeiro, sem os registros excluídos (soft delete).
   listByTask(taskId: string): Promise<TaskCommentRecord[]>;
   create(input: CreateTaskCommentInput): Promise<TaskCommentRecord>;
 }

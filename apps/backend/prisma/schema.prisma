@@ -1,5 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// Este é o arquivo de schema do Prisma,
+// saiba mais na documentação: https://pris.ly/d/prisma-schema
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
@@ -61,9 +61,9 @@ enum ClientType {
   PJ
 }
 
-// document is stored without punctuation (CPF: 11 digits, CNPJ: 14 chars, alphanumeric since 07/2026).
-// The unique index is global (soft-deleted rows included): MySQL treats NULLs as distinct, so clients
-// without a document never collide.
+// document é gravado sem pontuação (CPF: 11 dígitos, CNPJ: 14 caracteres, alfanumérico desde 07/2026).
+// O índice único é global (inclui registros com soft delete): o MySQL trata NULLs como distintos, então
+// clientes sem documento nunca colidem.
 model Client {
   id        String     @id @default(uuid()) @db.Char(36)
   type      ClientType
@@ -92,11 +92,11 @@ model Event {
   guestsCount      Int               @map("guests_count")
   observations     String?           @db.Text
   status           EventStatus       @default(PLANEJAMENTO)
-  // Required (ADR 0005): NOT NULL since 20261103210000_require_event_client, the contract step of the
-  // expand/contract migration that introduced clients.
+  // Obrigatório (ADR 0005): NOT NULL desde 20261103210000_require_event_client, a etapa de contract da
+  // migration expand/contract que introduziu os clientes.
   clientId         String            @map("client_id") @db.Char(36)
-  // RF25 (ADR 0008): event used as the base of this one. Restrict keeps the lineage forever;
-  // business data is never physically deleted (soft delete, RNF07).
+  // RF25 (ADR 0008): evento usado como base deste. Restrict mantém a linhagem para sempre;
+  // dados de negócio nunca são apagados fisicamente (soft delete, RNF07).
   sourceEventId    String?           @map("source_event_id") @db.Char(36)
   createdById      String            @map("created_by_id") @db.Char(36)
   createdAt        DateTime          @default(now()) @map("created_at")
@@ -120,8 +120,8 @@ model Event {
   @@map("events")
 }
 
-// Service is a catalog table instead of a fixed enum so services can be reused,
-// reported on in the future, and added by managers without a new deployment.
+// Service é uma tabela de catálogo em vez de um enum fixo, para os serviços poderem ser reaproveitados,
+// usados em relatórios no futuro e cadastrados por gestores sem um novo deploy.
 model Service {
   id        String         @id @default(uuid()) @db.Char(36)
   name      String         @db.VarChar(100)
@@ -166,7 +166,7 @@ enum CollaboratorStatus {
   INATIVO
 }
 
-// Collaborators do not need system access, so they are kept separate from User.
+// Colaboradores não precisam de acesso ao sistema, por isso ficam separados de User.
 model Collaborator {
   id        String             @id @default(uuid()) @db.Char(36)
   name      String             @db.VarChar(150)
@@ -183,7 +183,7 @@ model Collaborator {
   @@map("collaborators")
 }
 
-// Teams are reusable operational groups; their specialty is fixed at registration.
+// Equipes são grupos operacionais reutilizáveis; a especialidade é definida no cadastro.
 model Team {
   id           String        @id @default(uuid()) @db.Char(36)
   name         String        @db.VarChar(150)
@@ -220,7 +220,7 @@ model TeamMember {
   @@map("team_members")
 }
 
-// Event assignment stores history; overlap and terminal-event rules belong to the service layer.
+// A alocação em eventos guarda histórico; as regras de sobreposição e de evento encerrado ficam na camada de serviço.
 model EventTeam {
   eventId      String   @map("event_id") @db.Char(36)
   teamId       String   @map("team_id") @db.Char(36)
@@ -296,8 +296,8 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
-// The condition is embedded directly in Rule (not a separate RuleCondition table) because a rule
-// has exactly one condition set — there is no N:N cardinality to justify normalizing it away.
+// A condição fica embutida em Rule (e não numa tabela RuleCondition separada) porque uma regra
+// tem exatamente um conjunto de condições: não há cardinalidade N:N que justifique normalizar.
 model Rule {
   id                          String                    @id @default(uuid()) @db.Char(36)
   name                        String                    @db.VarChar(150)
@@ -336,16 +336,16 @@ model RuleResourceRequirement {
   @@map("rule_resource_requirements")
 }
 
-// Template for a Task spawned when a Rule is applied to an Event. daysBeforeEvent is nullable
-// because some tasks are plain alerts with no relative deadline (task is created without a dueDate).
+// Modelo de Task criada quando uma Rule é aplicada a um Event. daysBeforeEvent aceita null
+// porque algumas tarefas são apenas alertas sem prazo relativo (a tarefa é criada sem dueDate).
 model RuleTaskTemplate {
   id              String         @id @default(uuid()) @db.Char(36)
   ruleId          String         @map("rule_id") @db.Char(36)
   title           String         @db.VarChar(150)
   description     String?        @db.Text
   daysBeforeEvent Int?           @map("days_before_event")
-  // RFC 3.1 (ADR 0010): specialty whose allocated team receives the generated task. Null keeps the
-  // task unassigned (plain reminder). Must be one of the rule's resource requirements.
+  // RFC 3.1 (ADR 0010): especialidade cuja equipe alocada recebe a tarefa gerada. Null deixa a
+  // tarefa sem equipe (lembrete simples). Precisa ser um dos requisitos de recurso da regra.
   specialty       TeamSpecialty?
   rule            Rule           @relation(fields: [ruleId], references: [id], onDelete: Cascade)
 
@@ -360,9 +360,9 @@ enum TaskStatus {
   CANCELADA
 }
 
-// assignedTeamId is nullable: a task with no team is an alert-only task (e.g. a reminder) rather
-// than an operational assignment. sourceRuleId is nullable to allow future manual task creation,
-// even though today every task is spawned from a Rule.
+// assignedTeamId aceita null: uma tarefa sem equipe é só um alerta (ex.: um lembrete), e não
+// uma atribuição operacional. sourceRuleId aceita null para permitir a criação manual de tarefas no futuro,
+// embora hoje toda tarefa seja gerada a partir de uma Rule.
 model Task {
   id             String     @id @default(uuid()) @db.Char(36)
   eventId        String     @map("event_id") @db.Char(36)
@@ -372,10 +372,10 @@ model Task {
   completedAt    DateTime?  @map("completed_at")
   status         TaskStatus @default(PENDENTE)
   assignedTeamId String?    @map("assigned_team_id") @db.Char(36)
-  // Set when the team is assigned or changed, cleared when unassigned (average assignment time report).
+  // Preenchido quando a equipe é atribuída ou trocada e limpo quando é removida (relatório de tempo médio de atribuição).
   assignedAt     DateTime?  @map("assigned_at")
   sourceRuleId   String?    @map("source_rule_id") @db.Char(36)
-  // RF25 (ADR 0008): manual task this one was copied from when its event was replicated.
+  // RF25 (ADR 0008): tarefa manual da qual esta foi copiada quando o evento foi replicado.
   sourceTaskId   String?    @map("source_task_id") @db.Char(36)
   createdAt      DateTime   @default(now()) @map("created_at")
   updatedAt      DateTime   @updatedAt @map("updated_at")
@@ -396,8 +396,8 @@ model Task {
   @@map("tasks")
 }
 
-// ADR 0017: comments on a task (KAN-77). Append-only for now: no edit or delete endpoint yet,
-// deletedAt keeps the soft-delete convention for when that arrives.
+// ADR 0017: comentários de uma tarefa (KAN-77). Por enquanto só inclusão: ainda não há endpoint de edição
+// ou exclusão; deletedAt mantém a convenção de soft delete para quando isso existir.
 model TaskComment {
   id        String    @id @default(uuid()) @db.Char(36)
   taskId    String    @map("task_id") @db.Char(36)
@@ -414,8 +414,8 @@ model TaskComment {
   @@map("task_comments")
 }
 
-// Idempotency guard: a Rule can only generate tasks for a given Event once, unless the prior
-// application row is explicitly removed to allow a forced reprocessing.
+// Proteção de idempotência: uma Rule só gera tarefas para um Event uma vez, a menos que o registro
+// da aplicação anterior seja removido de propósito para forçar o reprocessamento.
 model RuleApplication {
   id        String   @id @default(uuid()) @db.Char(36)
   eventId   String   @map("event_id") @db.Char(36)

@@ -5,7 +5,7 @@ import { taskStatuses } from "../../../tasks/domain/task.types.js";
 import { exportFormats, taskOrigins } from "../../domain/report.types.js";
 import type { ExportRequest, ReportService } from "../../application/ReportService.js";
 
-// Caps the amount of data a single query or export can touch (protects the database and the PDF size).
+// Limita a quantidade de dados que uma única consulta ou exportação pode alcançar (protege o banco e o tamanho do PDF).
 export const MAX_PERIOD_DAYS = 366;
 const MAX_PERIOD_MS = MAX_PERIOD_DAYS * 24 * 60 * 60 * 1000;
 
@@ -19,7 +19,7 @@ const formatShape = { format: z.enum(exportFormats) };
 const eventFilterShape = { status: z.enum(eventStatuses).optional(), serviceType: z.enum(eventTypes).optional(), clientId: idSchema.optional() };
 const taskFilterShape = { status: z.enum(taskStatuses).optional(), teamId: idSchema.optional(), origin: z.enum(taskOrigins).optional() };
 
-// Period rules are applied to each final schema (Zod 4 forbids .extend() on refined objects).
+// As regras de período são aplicadas a cada schema final (o Zod 4 proíbe .extend() em objetos com refine).
 function withPeriodRules<T extends z.ZodObject<typeof periodShape>>(schema: T) {
   return schema.superRefine((value, context) => {
     const span = value.to.getTime() - value.from.getTime();
@@ -73,7 +73,7 @@ export class ReportController {
     const file = await this.service.exportReport(exportRequest, format, actorId);
     response.setHeader("Content-Type", file.contentType);
     response.setHeader("Content-Disposition", `attachment; filename="${file.filename}"`);
-    // Reports carry personal data (client names): browsers and proxies must not cache them.
+    // Os relatórios têm dados pessoais (nomes de clientes): navegadores e proxies não podem guardá-los em cache.
     response.setHeader("Cache-Control", "no-store");
     response.send(file.content);
   }

@@ -1,8 +1,8 @@
 import type { ClientType } from "./client.types.js";
 
 const CPF_PATTERN = /^\d{11}$/;
-// Since July 2026 the Receita Federal issues alphanumeric CNPJs: 12 chars [0-9A-Z] + 2 numeric check digits.
-// Numeric CNPJs remain valid and follow the same algorithm, so a single validator covers both.
+// Desde julho de 2026 a Receita Federal emite CNPJs alfanuméricos: 12 caracteres [0-9A-Z] + 2 dígitos verificadores numéricos.
+// Os CNPJs numéricos continuam válidos e seguem o mesmo algoritmo, então um único validador atende os dois.
 const CNPJ_PATTERN = /^[0-9A-Z]{12}\d{2}$/;
 const REPEATED_CHAR_PATTERN = /^(.)\1+$/;
 const CNPJ_FIRST_WEIGHTS = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
@@ -26,7 +26,7 @@ export function isValidCpf(value: string): boolean {
   return value.endsWith(`${first}${second}`);
 }
 
-// Each character is worth its ASCII code minus 48 (digits keep their value, A = 17 ... Z = 42).
+// Cada caractere vale o seu código ASCII menos 48 (os dígitos mantêm o valor, A = 17 ... Z = 42).
 const cnpjDigit = (chars: string, weights: number[]) =>
   mod11Digit([...chars].reduce((sum, char, index) => sum + ((char.codePointAt(0) ?? ASCII_ZERO) - ASCII_ZERO) * weights[index], 0));
 

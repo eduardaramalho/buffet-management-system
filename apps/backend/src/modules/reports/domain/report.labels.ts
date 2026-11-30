@@ -3,8 +3,8 @@ import type { TaskStatus } from "../../tasks/domain/task.types.js";
 import type { TeamSpecialty } from "../../teams/domain/team.types.js";
 import type { TaskOrigin } from "./report.types.js";
 
-// pt-BR labels used only by exported files (CSV/PDF). The JSON API keeps the enum values; the frontend
-// owns the labels it renders on screen.
+// Rótulos pt-BR usados só nos arquivos exportados (CSV/PDF). A API JSON mantém os valores do enum; o frontend
+// é dono dos rótulos que mostra na tela.
 export const eventStatusLabels: Record<EventStatus, string> = {
   PLANEJAMENTO: "Planejamento",
   CONFIRMADO: "Confirmado",

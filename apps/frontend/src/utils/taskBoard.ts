@@ -1,11 +1,11 @@
 import { CLOSED_EVENT_STATUSES, getTaskDestinations, TERMINAL_TASK_STATUSES, type TaskStatus } from '../types/task'
 
-/** What the board does when a card is dropped on a column (KAN-77, ADR 0017). */
+/** O que o quadro faz quando um card é solto em uma coluna (KAN-77, ADR 0017). */
 export type TaskDropDecision = { kind: 'none' } | { kind: 'move' } | { kind: 'confirm' } | { kind: 'reject'; reason: string }
 
 /**
- * Why a move is not allowed, in the user's words, or null when it is allowed (or is no move at all).
- * The matrix itself stays in getTaskDestinations (ADR 0014); this only explains it.
+ * Por que um movimento não é permitido, em linguagem do usuário, ou null quando é permitido (ou nem é um movimento).
+ * A matriz em si fica em getTaskDestinations (ADR 0014); aqui ela só é explicada.
  */
 export function getMoveBlockReason(task: { status: TaskStatus }, target: TaskStatus, eventStatus?: string): string | null {
   if (task.status === target || getTaskDestinations(task.status, eventStatus).includes(target)) return null
@@ -15,7 +15,7 @@ export function getMoveBlockReason(task: { status: TaskStatus }, target: TaskSta
   return 'Movimento não permitido.'
 }
 
-/** Cancelling is terminal, so it asks for confirmation; every other valid move happens at once. */
+/** Cancelar é terminal, por isso pede confirmação; qualquer outro movimento válido acontece na hora. */
 export function decideTaskDrop(task: { status: TaskStatus }, target: TaskStatus, eventStatus?: string): TaskDropDecision {
   if (task.status === target) return { kind: 'none' }
   const reason = getMoveBlockReason(task, target, eventStatus)

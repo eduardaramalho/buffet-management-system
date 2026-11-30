@@ -19,8 +19,8 @@ const OPEN_TASK_STATUSES: TaskStatus[] = ["PENDENTE", "EM_ANDAMENTO"];
 
 type TeamPerformanceSqlRow = Record<keyof TeamPerformanceAggregate, unknown>;
 
-// MySQL returns COUNT as BIGINT and SUM as DECIMAL; depending on the driver they arrive as bigint,
-// string or Decimal objects (Decimal converts through valueOf). Report numbers are small, so converting to number is safe.
+// O MySQL devolve COUNT como BIGINT e SUM como DECIMAL; conforme o driver, chegam como bigint,
+// string ou objetos Decimal (o Decimal converte via valueOf). Os números dos relatórios são pequenos, então converter para number é seguro.
 const toNumber = (value: unknown) => (value === null || value === undefined ? 0 : Number(value));
 
 const pageArgs = (page?: PageRequest): { skip?: number; take?: number } =>
@@ -39,8 +39,8 @@ function eventWhere(filter: EventReportFilter) {
   };
 }
 
-// Tasks are cut by the date of their event (not by their own due date), so the task report covers the
-// same events as the events report for the same period.
+// As tarefas são recortadas pela data do seu evento (e não pelo próprio prazo), para o relatório de tarefas cobrir os
+// mesmos eventos do relatório de eventos no mesmo período.
 function taskWhere(filter: TaskReportFilter) {
   return {
     deletedAt: null,
@@ -53,9 +53,9 @@ function taskWhere(filter: TaskReportFilter) {
 }
 
 /**
- * Read-only aggregate queries for the reports module. Every method issues a fixed number of queries,
- * independent of the number of rows (no N+1). Raw SQL is used only where Prisma cannot express the
- * aggregation (conditional sums and averages of date differences per team).
+ * Consultas agregadas somente leitura do módulo de relatórios. Cada método faz um número fixo de consultas,
+ * independente do número de linhas (sem N+1). SQL puro é usado só onde o Prisma não consegue expressar a
+ * agregação (somas condicionais e médias de diferenças de datas por equipe).
  */
 export class PrismaReportRepository implements ReportRepository {
   constructor(private readonly prisma: PrismaClient) {}
@@ -109,7 +109,7 @@ export class PrismaReportRepository implements ReportRepository {
 
   async taskAggregates(filter: TaskReportFilter, now: Date): Promise<TaskReportAggregates> {
     const where = taskWhere(filter);
-    // AND keeps the user filter intact even when it also constrains the same field (e.g. status).
+    // O AND mantém o filtro do usuário intacto mesmo quando ele também restringe o mesmo campo (ex.: status).
     const countWith = (extra: Record<string, unknown>) => this.prisma.task.count({ where: { AND: [where, extra] } });
     const dueDate = this.prisma.task.fields.dueDate;
 
@@ -117,7 +117,7 @@ export class PrismaReportRepository implements ReportRepository {
       this.prisma.task.groupBy({ by: ["status"], where, _count: { _all: true } }),
       countWith({ sourceRuleId: null }),
       countWith({ status: { in: OPEN_TASK_STATUSES }, dueDate: { lt: now } }),
-      // Field reference: completed_at <= due_date is evaluated by MySQL; NULL due dates never match.
+      // Referência de campo: completed_at <= due_date é avaliado pelo MySQL; prazos NULL nunca casam.
       countWith({ status: "CONCLUIDA", completedAt: { lte: dueDate } }),
       countWith({ status: "CONCLUIDA", completedAt: { gt: dueDate } }),
     ]);
@@ -154,8 +154,8 @@ export class PrismaReportRepository implements ReportRepository {
   }
 
   async teamPerformance(filter: ReportPeriod, now: Date): Promise<TeamPerformanceAggregate[]> {
-    // Historical report: soft-deleted or inactive teams still appear if they had tasks in the period.
-    // Tasks without a team (alert-only) are not part of team performance.
+    // Relatório histórico: equipes excluídas ou inativas continuam aparecendo se tiveram tarefas no período.
+    // Tarefas sem equipe (só alerta) não fazem parte do desempenho das equipes.
     const rows = await this.prisma.$queryRaw<TeamPerformanceSqlRow[]>(Prisma.sql`
       SELECT
         t.assigned_team_id AS teamId,

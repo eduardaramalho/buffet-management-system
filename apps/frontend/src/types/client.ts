@@ -6,7 +6,7 @@ export type Client = {
   id: string
   type: ClientType
   name: string
-  // Stored without punctuation by the API (CPF: 11 digits, CNPJ: 14 chars, alphanumeric since 07/2026).
+  // Gravado sem pontuação pela API (CPF: 11 dígitos, CNPJ: 14 caracteres, alfanumérico desde 07/2026).
   document: string | null
   email: string | null
   phone: string | null

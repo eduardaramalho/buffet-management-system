@@ -3,9 +3,9 @@ import type { TaskCommentRepository } from "../domain/taskComment.types.js";
 import { TaskManagementError } from "./TaskService.js";
 
 /**
- * ADR 0017: comments are a separate use case from editing the task, so the colaborador can comment
- * (tasks:comment) without the tasks:update permission. Terminal tasks still accept comments: the
- * status is frozen, the post-event notes are not.
+ * ADR 0017: comentar é um caso de uso separado da edição da tarefa, para o colaborador poder comentar
+ * (tasks:comment) sem a permissão tasks:update. Tarefas em estado terminal continuam aceitando comentários: o
+ * status fica congelado, as anotações pós-evento não.
  */
 export class TaskCommentService {
   constructor(

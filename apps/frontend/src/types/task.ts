@@ -1,11 +1,11 @@
 export const TASK_STATUSES = ['PENDENTE', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA'] as const
 export type TaskStatus = typeof TASK_STATUSES[number]
 
-// Terminal states mirror EventStatus's convention: a task that reached CONCLUIDA/CANCELADA
-// can never return to a non-terminal status.
+// Os estados terminais seguem a convenção do EventStatus: uma tarefa que chegou a CONCLUIDA/CANCELADA
+// nunca volta para um status não terminal.
 export const TERMINAL_TASK_STATUSES: TaskStatus[] = ['CONCLUIDA', 'CANCELADA']
 
-// ADR 0014: same matrix as the backend (task.statusTransitions.ts). The task must be started before it is concluded.
+// ADR 0014: mesma matriz do backend (task.statusTransitions.ts). A tarefa precisa ser iniciada antes de ser concluída.
 export const TASK_STATUS_TRANSITIONS: Record<TaskStatus, TaskStatus[]> = {
   PENDENTE: ['EM_ANDAMENTO', 'CANCELADA'],
   EM_ANDAMENTO: ['PENDENTE', 'CONCLUIDA', 'CANCELADA'],
@@ -16,7 +16,7 @@ export const TASK_STATUS_TRANSITIONS: Record<TaskStatus, TaskStatus[]> = {
 /** Eventos encerrados: suas tarefas abertas só podem ser canceladas. */
 export const CLOSED_EVENT_STATUSES: ReadonlySet<string> = new Set(['CONCLUIDO', 'CANCELADO'])
 
-/** Next statuses offered for a task. In a closed event the open tasks can only be cancelled. */
+/** Próximos status oferecidos para uma tarefa. Em evento encerrado, as tarefas abertas só podem ser canceladas. */
 export function getTaskDestinations(status: TaskStatus, eventStatus?: string): TaskStatus[] {
   const destinations = TASK_STATUS_TRANSITIONS[status]
   return eventStatus && CLOSED_EVENT_STATUSES.has(eventStatus) ? destinations.filter((next) => next === 'CANCELADA') : destinations
@@ -33,7 +33,7 @@ export type Task = {
   assignedTeamId: string | null
   assignedAt?: string | null
   sourceRuleId: string | null
-  // RF25: manual task of the source event this one was copied from.
+  // RF25: tarefa manual do evento de origem da qual esta foi copiada.
   sourceTaskId?: string | null
   createdAt: string
   updatedAt: string

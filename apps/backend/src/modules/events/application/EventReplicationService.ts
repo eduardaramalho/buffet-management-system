@@ -21,8 +21,8 @@ export class EventReplicationError extends Error {
   }
 }
 
-// Carries every unavailable team at once (decision P2), so the client can show all of them
-// instead of making the user fix one conflict per attempt. Mapped to HTTP 409.
+// Leva todas as equipes indisponíveis de uma vez (decisão P2), para o cliente mostrar todas
+// em vez de obrigar o usuário a corrigir um conflito por tentativa. Mapeado para HTTP 409.
 export class EventReplicationConflictError extends Error {
   constructor(readonly conflicts: ReplicationTeamConflict[]) {
     super("Há equipes indisponíveis para a nova data");
@@ -35,11 +35,11 @@ const SOURCE_NOT_FOUND = "Evento de origem não encontrado";
 type CopiedFieldsSnapshot = Pick<EventRecord, "location" | "serviceType" | "guestsCount" | "observations" | "clientId"> & { services: string };
 
 /**
- * RF25 (ADR 0008): reuse an earlier event as the base of a new one.
- * - preview: read-only draft for the new schedule (recalculated deadlines, team availability, warnings).
- * - replicate: validates everything up front, writes event + services + teams + manual tasks in a single
- *   transaction and audits the full lineage only after the commit.
- * Rule-generated tasks are never copied: the engine regenerates them when the replica is confirmed (RN12).
+ * RF25 (ADR 0008): reaproveitar um evento anterior como base de um novo.
+ * - preview: rascunho somente leitura da nova agenda (prazos recalculados, disponibilidade das equipes, avisos).
+ * - replicate: valida tudo antes, grava evento + serviços + equipes + tarefas manuais numa única
+ *   transação e audita a linhagem completa só depois do commit.
+ * Tarefas geradas por regra nunca são copiadas: o motor as gera de novo quando a réplica é confirmada (RN12).
  */
 export class EventReplicationService {
   private readonly now: () => Date;
@@ -75,7 +75,7 @@ export class EventReplicationService {
         dueDate,
         dueDateInPast: isBefore(dueDate, now),
         assignedTeamId: task.assignedTeamId,
-        // Decision P4: cancelled tasks are offered but unchecked by default.
+        // Decisão P4: tarefas canceladas são oferecidas, mas vêm desmarcadas por padrão.
         selected: task.status !== "CANCELADA",
       };
     });
@@ -129,7 +129,7 @@ export class EventReplicationService {
 
       const copies: { sourceTaskId: string; taskId: string; title: string }[] = [];
       for (const { requested, sourceTask } of selectedTasks) {
-        // RN17: a task may only point to a team allocated to its event, so it loses a team left behind.
+        // RN17: uma tarefa só pode apontar para uma equipe alocada no seu evento, então perde a equipe que ficou de fora.
         const keepsTeam = sourceTask.assignedTeamId !== null && teamIds.includes(sourceTask.assignedTeamId);
         const title = requested.title ?? sourceTask.title;
         const task = await this.deps.tasks.create({
@@ -197,7 +197,7 @@ export class EventReplicationService {
     if (conflicts.length > 0) throw new EventReplicationConflictError(conflicts);
   }
 
-  // Audited after the commit on purpose: a rolled-back replication must leave no trace in the history.
+  // Auditado depois do commit de propósito: uma replicação desfeita (rollback) não pode deixar rastro no histórico.
   private async recordLineage(context: {
     actorId: string;
     source: EventRecord;
@@ -280,7 +280,7 @@ const snapshotOfInput = (input: CreateReplicaInput): CopiedFieldsSnapshot => ({
   services: servicesKey(input.services),
 });
 
-// Fixed order keeps the audit payload deterministic and easy to read in the history.
+// A ordem fixa mantém o payload da auditoria determinístico e fácil de ler no histórico.
 const COPIED_FIELDS: (keyof CopiedFieldsSnapshot)[] = ["location", "serviceType", "guestsCount", "observations", "clientId", "services"];
 
 function changedFields(source: CopiedFieldsSnapshot, replica: CopiedFieldsSnapshot) {

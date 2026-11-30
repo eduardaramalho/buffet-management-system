@@ -8,10 +8,10 @@ export const data = {
   collaboratorUser: { name: 'Colaborador E2E', email: 'colaborador.e2e@buffet.local', password: 'Colaborador123!', role: 'colaborador' },
   client: { name: 'Mariana Souza', email: 'mariana.souza@example.com', phone: '(47) 99999-0000' },
   service: 'Buffet completo',
-  // RF06: created, renamed and soft-deleted; it must stop being offered in new events.
+  // RF06: criado, renomeado e excluído (soft delete); deve deixar de ser oferecido em novos eventos.
   retiredService: { name: 'Decoração floral', renamed: 'Decoração com flores' },
   kitchenTeam: { name: 'Cozinha Central', specialty: 'Cozinha', collaborator: { name: 'Carlos Lima', position: 'Chef' } },
-  // Inactivated in the UI: an inactive team keeps its history but cannot be assigned to events.
+  // Inativada pela interface: uma equipe inativa mantém o histórico, mas não pode ser alocada em eventos.
   supportTeam: { name: 'Equipe de Apoio', specialty: 'LIMPEZA' },
   rule: {
     name: 'Casamento grande',
@@ -23,6 +23,6 @@ export const data = {
   event: { name: 'Casamento Mariana e João', location: 'Salão Jardim', type: 'Casamento', guests: 150, date: daysFromNow(10) },
   conflictingEvent: { name: 'Aniversário no mesmo dia', location: 'Salão Azul', guests: 60 },
   manualTask: { title: 'Confirmar fornecedor de flores' },
-  // RF25: new event built from the concluded one (same couple's buffet, another date and guest count).
+  // RF25: novo evento criado a partir do concluído (buffet do mesmo casal, outra data e outro número de convidados).
   replica: { name: 'Casamento Beatriz e Pedro', guests: 120, date: daysFromNow(20) },
 }

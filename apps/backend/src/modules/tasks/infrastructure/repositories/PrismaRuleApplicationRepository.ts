@@ -24,7 +24,7 @@ export class PrismaRuleApplicationRepository implements RuleApplicationRepositor
     return client.ruleApplication.create({ data: { eventId, ruleId } }) as Promise<RuleApplicationRecord>;
   }
 
-  // deleteMany (not delete) so forced reprocessing is safe even when no application row exists yet.
+  // deleteMany (e não delete) para o reprocessamento forçado ser seguro mesmo quando ainda não existe registro de aplicação.
   async remove(eventId: string, ruleId: string) {
     await this.prisma.ruleApplication.deleteMany({ where: { eventId, ruleId } });
   }

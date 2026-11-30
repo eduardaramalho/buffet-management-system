@@ -18,8 +18,8 @@ import { logger } from "../config/logger.js";
 
 type ErrorClass = new (...args: never[]) => Error;
 
-// Status per domain error, in a table instead of an if-chain: adding an error type is one line.
-// Order matters only for subclasses; none of these classes extends another.
+// Status por erro de domínio numa tabela em vez de uma cadeia de ifs: adicionar um tipo de erro é uma linha.
+// A ordem só importa para subclasses; nenhuma destas classes estende outra.
 const STATUS_BY_ERROR: Array<[ErrorClass, number]> = [
   [NotFoundError, 404],
   [AuthError, 400],
@@ -39,7 +39,7 @@ const STATUS_BY_ERROR: Array<[ErrorClass, number]> = [
 ];
 
 export const errorHandler: ErrorRequestHandler = (error, request, response, _next) => {
-  // Errors whose body or status depends on the instance.
+  // Erros cujo corpo ou status depende da instância.
   if (error instanceof EventReplicationConflictError) {
     return response.status(409).json({ message: error.message, conflicts: error.conflicts });
   }

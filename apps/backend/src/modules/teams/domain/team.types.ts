@@ -121,8 +121,8 @@ export interface EventTeamRepository {
   findEventById(id: string): Promise<EventSchedulingRecord | null>;
   findTeamById(id: string): Promise<TeamAssignmentRecord | null>;
   listEventsByTeam(teamId: string): Promise<EventSchedulingRecord[]>;
-  // tx (optional): when provided, the insert participates in the caller's Prisma transaction
-  // instead of auto-committing on its own (see RuleEngineExecutionService.applyRules).
+  // tx (opcional): quando informado, o insert participa da transação Prisma de quem chamou
+  // em vez de ser confirmado sozinho (ver RuleEngineExecutionService.applyRules).
   assign(eventId: string, teamId: string, assignedById: string, tx?: unknown): Promise<EventTeamAssignment>;
   unassign(eventId: string, teamId: string): Promise<void>;
   listTeamsByEvent(eventId: string): Promise<EventTeamAssignment[]>;

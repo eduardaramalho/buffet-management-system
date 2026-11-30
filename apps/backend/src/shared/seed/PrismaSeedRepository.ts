@@ -45,7 +45,7 @@ export class PrismaSeedRepository implements SeedRepository {
     await this.prisma.service.create({ data: { name, isCustom: true } });
   }
 
-  // Email is unique even for soft-deleted users, so a deleted admin is still found and never recreated.
+  // O e-mail é único mesmo para usuários excluídos (soft delete), então um admin excluído ainda é encontrado e nunca é recriado.
   async findUserIdByEmail(email: string) {
     const user = await this.prisma.user.findUnique({ where: { email }, select: { id: true } });
     return user?.id ?? null;

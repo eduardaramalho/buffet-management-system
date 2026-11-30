@@ -195,7 +195,7 @@ test.describe.serial('Jornada do evento: cadastro → regras → confirmação �
     await dialog.getByRole('button', { name: /Recursos exigidos/ }).click()
     await dialog.getByRole('button', { name: 'Adicionar recurso' }).click()
     await dialog.getByLabel('Especialidade 1', { exact: true }).selectOption({ label: rule.specialty })
-    // RFC 3.1 (ADR 0010): each generated task goes to the allocated team of this specialty.
+    // RFC 3.1 (ADR 0010): cada tarefa gerada vai para a equipe alocada dessa especialidade.
     await dialog.getByRole('button', { name: /Tarefas geradas/ }).click()
     for (const index of rule.tasks.keys()) await dialog.getByLabel(`Equipe responsável ${index + 1}`, { exact: true }).selectOption({ label: rule.specialty })
     await dialog.getByRole('button', { name: 'Salvar' }).click()

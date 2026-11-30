@@ -43,7 +43,7 @@ export function EventsListPage() {
   const [formOpen, setFormOpen] = useState(false)
   const [editingEvent, setEditingEvent] = useState<Event | undefined>()
 
-  // One load per view: each shows the loading state only the first time it opens; filter changes reload in place.
+  // Uma carga por visão: cada uma mostra o carregamento só na primeira vez que abre; mudar os filtros recarrega no lugar.
   const activeLoad = useInitialLoad(
     () => listEvents({ search: search || undefined, status: status || undefined, from: from || undefined, to: to || undefined }),
     { onData: setEvents, errorMessage: 'Erro ao carregar eventos', key: JSON.stringify([search, status, from, to]), enabled: view === 'active' },

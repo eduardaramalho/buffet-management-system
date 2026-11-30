@@ -1,5 +1,5 @@
-// The buffet operates in a single time zone; exported files must show local dates regardless of the
-// server's own time zone (the container runs in UTC). Brazil has no daylight saving time since 2019.
+// O buffet opera num único fuso horário; os arquivos exportados precisam mostrar datas locais independente do
+// fuso do servidor (o container roda em UTC). O Brasil não tem horário de verão desde 2019.
 export const REPORT_TIME_ZONE = "America/Sao_Paulo";
 
 const dateTimeParts = new Intl.DateTimeFormat("pt-BR", {
@@ -31,7 +31,7 @@ export function formatDateTime(date: Date): string {
   return `${formatDate(date)} ${hour}:${minute}`;
 }
 
-/** yyyy-MM-dd, used in file names. */
+/** yyyy-MM-dd, usado nos nomes de arquivo. */
 export function formatIsoDate(date: Date): string {
   const { day, month, year } = parts(date);
   return `${year}-${month}-${day}`;

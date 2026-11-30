@@ -44,7 +44,7 @@ export class ClientService {
       phone: optionalText(input.phone),
       notes: optionalText(input.notes),
     });
-    // Audit records only non-sensitive identifiers (LGPD data minimization): no document, email or phone values.
+    // A auditoria grava só identificadores não sensíveis (minimização de dados da LGPD): nada de documento, e-mail ou telefone.
     await this.audit.record({
       userId: actorId,
       action: "CLIENT_CREATED",
@@ -61,11 +61,11 @@ export class ClientService {
 
     if (input.type !== undefined) data.type = input.type;
     if (input.name !== undefined) data.name = this.requireName(input.name);
-    // A type change must revalidate the stored document (a CPF is not a valid CNPJ and vice versa).
+    // Trocar o tipo exige revalidar o documento gravado (um CPF não é um CNPJ válido e vice-versa).
     if (input.document !== undefined || input.type !== undefined) {
       const document = this.prepareDocument(data.type ?? current.type, input.document !== undefined ? input.document : current.document);
       if (document && document !== current.document) await this.assertDocumentAvailable(document);
-      // Stored documents are already normalized, so a type-only change never alters the document itself.
+      // Os documentos gravados já estão normalizados, então trocar só o tipo nunca altera o documento.
       if (input.document !== undefined) data.document = document;
     }
     if (input.email !== undefined) data.email = optionalEmail(input.email);
@@ -91,7 +91,7 @@ export class ClientService {
       throw new ClientConflictError(`O cliente possui ${label} em aberto e não pode ser excluído`);
     }
 
-    // Soft delete keeps the link with finished events (history); personal data is kept (see ADR 0005).
+    // O soft delete mantém o vínculo com os eventos encerrados (histórico); os dados pessoais são mantidos (ver ADR 0005).
     const deleted = await this.clients.softDelete(id);
     await this.audit.record({
       userId: actorId,
@@ -119,7 +119,7 @@ export class ClientService {
   private async assertDocumentAvailable(document: string) {
     const owner = await this.clients.findByDocument(document);
     if (!owner) return;
-    // Reactivating a deleted client is out of scope today, so the message tells the user why the document is taken.
+    // Reativar um cliente excluído está fora do escopo hoje, então a mensagem explica por que o documento já está em uso.
     throw new ClientConflictError(owner.deletedAt ? "Este documento pertence a um cliente excluído" : "Já existe um cliente com este documento");
   }
 }

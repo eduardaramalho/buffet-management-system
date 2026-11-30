@@ -3,8 +3,8 @@ import { describe, expect, it } from "@jest/globals";
 import { PdfReportExporter } from "./PdfReportExporter.js";
 import type { ReportDocument } from "../../domain/report.types.js";
 
-// Uncompressed output lets the test read the content streams. PDFKit writes each text run as a TJ array
-// of hex-encoded WinAnsi chunks split at kerning pairs, e.g. [<436f6e> 40 <76696461646f73> 0] TJ.
+// A saída sem compressão permite ao teste ler os content streams. O PDFKit grava cada trecho de texto como um array TJ
+// de pedaços WinAnsi em hexadecimal, divididos nos pares de kerning, ex.: [<436f6e> 40 <76696461646f73> 0] TJ.
 function textRuns(pdf: string): string[] {
   return [...pdf.matchAll(/\[(.*?)\] TJ/g)].map(([, body]) =>
     [...body.matchAll(/<([0-9a-f]*)>/g)].map(([, chunk]) => Buffer.from(chunk, "hex").toString("latin1")).join(""));

@@ -80,7 +80,7 @@ describe("TaskCommentService.create", () => {
     });
   });
 
-  // Concluded or cancelled tasks keep their history open for post-event notes; only the status is frozen.
+  // Tarefas concluídas ou canceladas mantêm o histórico aberto para anotações pós-evento; só o status fica congelado.
   it.each(["CONCLUIDA", "CANCELADA"] as const)("accepts comments on a %s task", async (status) => {
     const { service, comments } = setup(makeTask({ status }));
 

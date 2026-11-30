@@ -15,11 +15,11 @@ import type { Service } from '../types/event'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 const PAGE_SIZE = 10
-// Same tolerance as the MySQL collation used for uniqueness: case and accents do not matter.
+// Mesma tolerância da collation do MySQL usada na unicidade: maiúsculas e acentos não fazem diferença.
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim()
 const byName = (left: Service, right: Service) => left.name.localeCompare(right.name, 'pt-BR')
 
-/** RF06: catalog of contractable services. The list is small, so search runs on the loaded data. */
+/** RF06: catálogo de serviços contratáveis. A lista é pequena, então a busca roda sobre os dados já carregados. */
 export function ServicesListPage() {
   usePageTitle('Serviços')
   const { user } = useAuth()

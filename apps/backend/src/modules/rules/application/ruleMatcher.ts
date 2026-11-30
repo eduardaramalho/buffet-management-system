@@ -1,8 +1,8 @@
 import type { MatchedRule, RuleEvaluationEventInput, RuleRecord } from "../domain/rule.types.js";
 
-// Pure rule-matching core: given a rule's stored conditions and an event snapshot, decides if the
-// rule applies. No side effects and no dependency on Events/Teams repositories — this is the
-// "query engine" for Part 1; triggering actions from matches is left entirely to Part 2.
+// Núcleo puro de correspondência de regras: a partir das condições gravadas de uma regra e de um snapshot do evento,
+// decide se a regra se aplica. Sem efeitos colaterais e sem dependência dos repositórios de Events/Teams: este é o
+// "motor de consulta" da Parte 1; disparar ações a partir das correspondências fica inteiramente com a Parte 2.
 export const ruleMatchesEvent = (rule: RuleRecord, event: RuleEvaluationEventInput): boolean => {
   const { conditionServiceTypeIn, conditionMinGuests, conditionMaxGuests, conditionRequiredServiceIds } = rule;
 

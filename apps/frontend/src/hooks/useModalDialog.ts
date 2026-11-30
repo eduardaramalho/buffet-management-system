@@ -7,7 +7,7 @@ const visibleFocusable = (root: HTMLElement | null) =>
 
 type Options = Readonly<{
   onClose: () => void
-  /** While true (e.g. saving), Escape does not close the dialog. */
+  /** Enquanto for verdadeiro (ex.: salvando), o Esc não fecha o diálogo. */
   locked?: boolean
 }>
 

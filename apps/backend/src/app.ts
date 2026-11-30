@@ -81,7 +81,7 @@ export const createRateLimitTestApp = (controller: AuthController) => {
 
 const app = express();
 
-// Must be set before the rate limiters run: behind Caddy (ADR 0011) every request would otherwise share the proxy IP.
+// Precisa ser definido antes dos rate limiters: atrás do Caddy (ADR 0011), todas as requisições teriam o IP do proxy.
 app.set("trust proxy", env.trustProxy);
 
 app.use(
@@ -103,7 +103,7 @@ app.use(
 
 app.use(
   helmet({
-    // API responses are JSON-only; keeping CSP disabled avoids breaking legitimate API payloads while still sending the baseline security headers.
+    // As respostas da API são só JSON; manter o CSP desligado evita quebrar payloads legítimos e ainda envia os cabeçalhos de segurança básicos.
     contentSecurityPolicy: false
   })
 );
@@ -117,12 +117,12 @@ app.use(
 
       return callback(null, false);
     },
-    // The refresh token travels in an httpOnly cookie (ADR 0020). Local docker compose serves the frontend
-    // and the API on different ports, so the browser only sends that cookie when credentials are allowed.
+    // O refresh token trafega num cookie httpOnly (ADR 0020). O docker compose local serve o frontend
+    // e a API em portas diferentes, então o navegador só envia esse cookie quando credentials é permitido.
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
-    // Lets the frontend read the file name of report exports (CSV/PDF) on cross-origin deployments.
+    // Permite ao frontend ler o nome do arquivo das exportações de relatório (CSV/PDF) em deploys com origens diferentes.
     exposedHeaders: ["Content-Disposition"]
   })
 );
@@ -153,7 +153,7 @@ app.use("/api/v1/auth/login", loginLimiter);
 // A troca de senha confere a senha atual: limitar evita força bruta com um access token roubado.
 app.use("/api/v1/auth/change-password", sensitiveAuthLimiter);
 app.use(express.json());
-// Reads the httpOnly refresh token cookie on the auth routes (ADR 0020).
+// Lê o cookie httpOnly do refresh token nas rotas de autenticação (ADR 0020).
 app.use(cookieParser());
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);

@@ -72,7 +72,7 @@ export function TasksBoardPage() {
   const [confirm, setConfirm] = useState<PendingConfirm | null>(null)
   const [formOpen, setFormOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task>()
-  // Moves still waiting for the API: a polling round must not overwrite their optimistic status.
+  // Movimentos ainda aguardando a API: uma rodada de polling não pode sobrescrever o status otimista deles.
   const pendingMoves = useRef(new Set<string>())
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
@@ -183,7 +183,7 @@ export function TasksBoardPage() {
   }
   const teamNameOf = (task: Task) => (task.assignedTeamId ? teamsById.get(task.assignedTeamId)?.name : undefined)
 
-  // Each column follows the execution order: earliest deadline first (RFC 3.1.1).
+  // Cada coluna segue a ordem de execução: o prazo mais próximo primeiro (RFC 3.1.1).
   const columns = TASK_STATUSES.map((status) => ({ status, items: sortTasksBySchedule(filteredTasks.filter((task) => task.status === status)) }))
   const overdueCount = tasks.filter((task) => isTaskOverdue(task)).length
   const noTeamCount = tasks.filter((task) => !task.assignedTeamId && !TERMINAL_TASK_STATUSES.includes(task.status)).length

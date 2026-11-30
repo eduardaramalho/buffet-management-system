@@ -1,5 +1,5 @@
-// Seed entry point. Lives in src/ so it is compiled into dist/ and runs in the production image,
-// which has no dev dependencies (ADR 0011): `node dist/seed.js`. In development: `npm run db:seed`.
+// Ponto de entrada do seed. Fica em src/ para ser compilado em dist/ e rodar na imagem de produção,
+// que não tem dependências de desenvolvimento (ADR 0011): `node dist/seed.js`. Em desenvolvimento: `npm run db:seed`.
 import { prisma } from "./shared/config/database.js";
 import { logger } from "./shared/config/logger.js";
 import { BcryptHasher } from "./modules/auth/infrastructure/providers/BcryptHasher.js";

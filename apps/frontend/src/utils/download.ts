@@ -3,7 +3,7 @@ export function filenameFromDisposition(header: string | undefined, fallback: st
   return match?.[1] ?? fallback
 }
 
-/** Triggers a browser download for an in-memory file without leaving elements or object URLs behind. */
+/** Dispara o download de um arquivo em memória no navegador sem deixar elementos nem object URLs para trás. */
 export function saveBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')

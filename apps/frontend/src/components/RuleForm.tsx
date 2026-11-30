@@ -78,8 +78,8 @@ export function RuleForm({ rule, onClose, onCreated, onUpdated }: Readonly<RuleF
 
   const toggleServiceType = (type: EventType) => setServiceTypes((current) => current.includes(type) ? current.filter((item) => item !== type) : [...current, type])
   const toggleRequiredService = (serviceId: string) => setRequiredServiceIds((current) => current.includes(serviceId) ? current.filter((id) => id !== serviceId) : [...current, serviceId])
-  // A task can only point to a specialty the rule requires (ADR 0010): when requirements change,
-  // a task whose specialty is no longer required goes back to "no automatic assignment".
+  // Uma tarefa só pode apontar para uma especialidade exigida pela regra (ADR 0010): quando os requisitos mudam,
+  // a tarefa cuja especialidade deixou de ser exigida volta para "sem atribuição automática".
   const changeRequirements = (next: RequirementDraft[]) => {
     const required = new Set(next.map((item) => item.specialty))
     setRequirements(next)

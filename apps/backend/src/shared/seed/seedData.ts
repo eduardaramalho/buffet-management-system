@@ -1,10 +1,10 @@
 export const ADMIN_ROLE_NAME = "admin";
 export const ADMIN_NAME = "Administrador";
 export const ADMIN_EMAIL = "admin@buffet.local";
-/** Same minimum enforced by the user and auth endpoints. */
+/** Mesmo mínimo exigido pelos endpoints de usuário e de autenticação. */
 export const ADMIN_PASSWORD_MIN_LENGTH = 8;
 
-// RF06 / ADR 0001: the generic "Outro" entry (free label) is part of the catalog from the start.
+// RF06 / ADR 0001: a entrada genérica "Outro" (rótulo livre) faz parte do catálogo desde o início.
 export const GENERIC_SERVICE_NAME = "Outro";
 
 const clientPermissions = ["clients:list", "clients:read", "clients:create", "clients:update", "clients:delete"];

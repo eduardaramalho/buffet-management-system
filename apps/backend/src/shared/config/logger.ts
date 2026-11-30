@@ -5,7 +5,7 @@ const isDevelopment = env.nodeEnv === "development";
 
 export const logger = pino({
   level: env.logLevel,
-  // pino-pretty is development-only for readable local logs; production keeps JSON for lower overhead and log ingestion compatibility.
+  // pino-pretty é só de desenvolvimento, para logs locais legíveis; a produção mantém JSON pelo menor custo e pela compatibilidade com a ingestão de logs.
   transport: isDevelopment
     ? {
         target: "pino-pretty",

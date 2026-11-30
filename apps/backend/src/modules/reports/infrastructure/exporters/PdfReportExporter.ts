@@ -4,7 +4,7 @@ import type { ReportCell, ReportDocument, ReportExporter } from "../../domain/re
 
 type PdfDoc = InstanceType<typeof PDFDocument>;
 
-// Same tokens as the frontend (index.css): --navy-900, --gold-500, --ink-900, --slate-600, --content-bg, --line-200.
+// Mesmos tokens do frontend (index.css): --navy-900, --gold-500, --ink-900, --slate-600, --content-bg, --line-200.
 const COLORS = { primary: "#102650", accent: "#E5A72D", text: "#14213D", muted: "#5D6B84", zebra: "#F7F9FC", border: "#DCE2EB" };
 const MARGIN = 36;
 const FOOTER_HEIGHT = 20;
@@ -16,9 +16,9 @@ const MAX_COLUMN_WEIGHT = 40;
 type Options = { compress?: boolean };
 
 /**
- * Renders a ReportDocument as an A4 landscape PDF with PDFKit (pure JavaScript, no headless browser).
- * Layout: title and period, summary grid, then a table that wraps long text, breaks across pages
- * repeating its header, and numbers every page ("x de y").
+ * Renderiza um ReportDocument como PDF A4 em paisagem com o PDFKit (JavaScript puro, sem navegador headless).
+ * Layout: título e período, grade de resumo e depois uma tabela que quebra textos longos, continua em outras
+ * páginas repetindo o cabeçalho e numera todas as páginas ("x de y").
  */
 export class PdfReportExporter implements ReportExporter {
   readonly contentType = "application/pdf";
@@ -84,8 +84,8 @@ function writeSummary(pdf: PdfDoc, summary: ReportDocument["summary"]) {
 }
 
 /**
- * Column widths proportional to the longest text of each column, clamped so no column dominates, but
- * never narrower than the longest single word (wrapping happens between words, never inside one).
+ * Larguras de coluna proporcionais ao maior texto de cada coluna, limitadas para nenhuma coluna dominar, mas
+ * nunca mais estreitas que a maior palavra (a quebra acontece entre palavras, nunca dentro de uma).
  */
 function columnWidths(pdf: PdfDoc, document: ReportDocument): number[] {
   const weights = document.columns.map((header, column) => {
@@ -149,7 +149,7 @@ function writePageNumbers(pdf: PdfDoc) {
   for (let index = range.start; index < range.start + range.count; index += 1) {
     pdf.switchToPage(index);
     const y = pdf.page.height - MARGIN - 10;
-    // Writing below the bottom margin must not trigger an automatic page break.
+    // Escrever abaixo da margem inferior não pode disparar uma quebra de página automática.
     const bottomMargin = pdf.page.margins.bottom;
     pdf.page.margins.bottom = 0;
     pdf.font("Helvetica").fontSize(8).fillColor(COLORS.muted)

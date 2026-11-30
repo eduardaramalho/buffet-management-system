@@ -5,7 +5,7 @@ import type { RuleApplicationQueryService } from "../../application/RuleApplicat
 
 const applyRulesSchema = z.object({ forceRuleId: z.string().min(1).optional() });
 
-// Manual reprocessing endpoint (decision 5): the automatic trigger lives in EventManagementService.
+// Endpoint de reprocessamento manual (decisão 5): o disparo automático fica no EventManagementService.
 export class RuleApplicationController {
   constructor(
     private readonly service: RuleEngineExecutionService,

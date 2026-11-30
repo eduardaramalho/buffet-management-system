@@ -2,8 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { LoadStatus } from '../hooks/useInitialLoad'
 
 /**
- * Below this time the indicator is not shown: a fast response goes straight from the blank area to the
- * data, without a spinner blinking on screen (KAN-79).
+ * Abaixo deste tempo o indicador não aparece: uma resposta rápida passa direto da área em branco para os
+ * dados, sem um spinner piscando na tela (KAN-79).
  */
 export const LOADING_INDICATOR_DELAY_MS = 300
 
@@ -26,7 +26,7 @@ interface LoadBoundaryProps {
   children: ReactNode
 }
 
-/** Renders the content only after the first load succeeds; before that, the loading indicator or the error. */
+/** Renderiza o conteúdo só depois que a primeira carga dá certo; antes disso, o indicador de carregamento ou o erro. */
 export function LoadBoundary({ status, error, onRetry, label, children }: Readonly<LoadBoundaryProps>) {
   if (status === 'loading') return <LoadingIndicator label={label} />
   if (status === 'error') return <div className="alert error" role="alert">

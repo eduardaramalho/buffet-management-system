@@ -4,8 +4,8 @@ import type { CreateRuleInput, RuleListFilter, RuleRecord, RuleRepository, Updat
 
 const ruleInclude = { resourceRequirements: true, taskTemplates: true } as const;
 
-// Prisma's Json columns require the `Prisma.JsonNull` sentinel to store an actual JSON null value;
-// a plain `null` is ambiguous with "leave the column untouched" for nullable Json fields.
+// As colunas Json do Prisma exigem o sentinela `Prisma.JsonNull` para gravar um null JSON de fato;
+// um `null` simples é ambíguo com "não mexer na coluna" em campos Json que aceitam null.
 const toJsonInput = (value: string[] | null | undefined) => {
   if (value === undefined) return undefined;
   return value ?? Prisma.JsonNull;
@@ -56,7 +56,7 @@ export class PrismaRuleRepository implements RuleRepository {
     const client = (tx as PrismaClient | undefined) ?? this.prisma;
     const { resourceRequirements, taskTemplates, conditionServiceTypeIn, conditionRequiredServiceIds, ...rule } = input;
     if (resourceRequirements) {
-      // A rule's resource requirements are fully replaced on update — there is no history to preserve per item.
+      // Os requisitos de recurso de uma regra são substituídos por inteiro na atualização: não há histórico a preservar por item.
       await client.ruleResourceRequirement.deleteMany({ where: { ruleId: id } });
     }
     if (taskTemplates !== undefined) {

@@ -16,8 +16,8 @@ export class AuditHistoryService {
     if (!event) throw new NotFoundError("Evento não encontrado");
 
     const logs = await this.audits.listByEntity("Event", eventId, EVENT_HISTORY_LIMIT);
-    // DTO keeps only business data (what, who, when): action/entity codes and the changes JSON are
-    // technical details that must not reach the frontend (KAN-78).
+    // O DTO mantém só os dados de negócio (o quê, quem, quando): os códigos de ação/entidade e o JSON de
+    // mudanças são detalhes técnicos que não podem chegar ao frontend (KAN-78).
     return logs.slice(0, EVENT_HISTORY_LIMIT).map(({ id, action, entity, changes, actorName, createdAt }) => ({
       id,
       message: formatAuditActivityMessage({ action, entity, changes: changes as never, subject: event.name }),

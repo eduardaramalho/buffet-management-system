@@ -28,9 +28,9 @@ export const serviceCatalogService = new ServiceCatalogService(serviceRepository
 export const eventController = new EventController(eventService);
 export const serviceController = new ServiceController(serviceCatalogService);
 
-// RF25 composition root: the replication service only knows its ports (eventReplication.types.ts);
-// the adapters bind them to the public classes of the Tasks and Teams modules, the same reuse
-// pattern used by task.factory.ts.
+// Composition root do RF25: o service de replicação só conhece as suas portas (eventReplication.types.ts);
+// os adaptadores as ligam às classes públicas dos módulos de tarefas e equipes, o mesmo padrão
+// de reaproveitamento usado em task.factory.ts.
 const taskRepository = new PrismaTaskRepository(prisma);
 const teamRepository = new PrismaTeamRepository(prisma);
 const eventTeamRepository = new PrismaEventTeamRepository(prisma);

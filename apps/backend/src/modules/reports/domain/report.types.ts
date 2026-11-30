@@ -2,8 +2,8 @@ import type { EventStatus, EventType } from "../../events/domain/event.types.js"
 import type { TaskStatus } from "../../tasks/domain/task.types.js";
 import type { TeamSpecialty } from "../../teams/domain/team.types.js";
 
-// Every report is cut by the event date (eventDate), including task and team reports, so the three
-// reports describe the same set of events for a given period.
+// Todo relatório é recortado pela data do evento (eventDate), inclusive os de tarefas e de equipes, para os três
+// relatórios descreverem o mesmo conjunto de eventos num mesmo período.
 export type ReportPeriod = { from: Date; to: Date };
 export type PageRequest = { page: number; pageSize: number };
 
@@ -79,14 +79,14 @@ export type TeamPerformanceAggregate = {
 
 export interface ReportRepository {
   eventAggregates(filter: EventReportFilter): Promise<EventReportAggregates>;
-  // Without a page, returns every row in the period (used by exports; the period itself is capped).
+  // Sem página, devolve todas as linhas do período (usado nas exportações; o período em si tem limite).
   eventRows(filter: EventReportFilter, page?: PageRequest): Promise<EventReportRow[]>;
   taskAggregates(filter: TaskReportFilter, now: Date): Promise<TaskReportAggregates>;
   taskRows(filter: TaskReportFilter, page?: PageRequest): Promise<TaskReportRecord[]>;
   teamPerformance(filter: ReportPeriod, now: Date): Promise<TeamPerformanceAggregate[]>;
 }
 
-// ---- Report DTOs returned by the API ----
+// ---- DTOs de relatório devolvidos pela API ----
 
 export type Pagination = { page: number; pageSize: number; totalItems: number; totalPages: number };
 
@@ -99,7 +99,7 @@ export type EventsReport = {
 
 export type TaskReportRow = Omit<TaskReportRecord, "sourceRuleId"> & {
   origin: TaskOrigin;
-  // Open (PENDENTE/EM_ANDAMENTO) with a due date already in the past: a "forgotten" task.
+  // Aberta (PENDENTE/EM_ANDAMENTO) com prazo já vencido: uma tarefa "esquecida".
   overdue: boolean;
   completedLate: boolean;
 };
@@ -114,7 +114,7 @@ export type TasksReport = {
     completedOnTime: number;
     completedLate: number;
     canceled: number;
-    // completedOnTime / (completedOnTime + completedLate); null when there is nothing to measure.
+    // completedOnTime / (completedOnTime + completedLate); null quando não há o que medir.
     onTimePercentage: number | null;
   };
   items: TaskReportRow[];
@@ -154,7 +154,7 @@ export type TeamPerformanceReport = {
 
 export type ReportCell = string | number | null;
 
-/** Format-agnostic representation of an exported report; each exporter renders it to its own format. */
+/** Representação de um relatório exportado, independente de formato; cada exportador a converte para o seu formato. */
 export type ReportDocument = {
   title: string;
   periodLabel: string;
